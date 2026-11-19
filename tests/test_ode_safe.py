@@ -87,7 +87,7 @@ def test_is_bec_integration_valid_accepts_completed_flow():
     from bcs.bec_action import BECAction
     from bcs.mu_relax import findMu_relax_bec
 
-    p = {"eb": 1.0, "beta": 500.0, "mass": 1.0, "targetNum": 1.0 / (4.0 * np.pi)}
+    p = {"eb": 200.0, "beta": 500.0, "mass": 1.0, "targetNum": 1.0 / (4.0 * np.pi)}
     mu = findMu_relax_bec(p["targetNum"], p["eb"], p["beta"], p["mass"])
     action = BECAction(p["eb"], p["beta"], mu, p["mass"])
     ok, reason = is_bec_integration_valid(action)
@@ -98,7 +98,7 @@ def test_is_bec_integration_valid_accepts_completed_flow():
 def test_step_limit_hit_marks_bec_invalid():
     from bcs.bec_action import BECAction
 
-    p = {"eb": 1.0, "beta": 500.0, "mass": 1.0, "targetNum": 1.0 / (4.0 * np.pi)}
+    p = {"eb": 200.0, "beta": 500.0, "mass": 1.0, "targetNum": 1.0 / (4.0 * np.pi)}
     action = BECAction(p["eb"], p["beta"], p["eb"] / 2.0 - 1e-5, p["mass"], max_ode_steps=5)
     assert step_limit_hit(action)
     ok, reason = is_bec_integration_valid(action)

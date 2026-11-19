@@ -176,9 +176,7 @@ class BCSAction:
             ferNum = self.solThr.y[rho_f_idx, -1]
         if self.becShift:
             bosNum = self.solThr.y[nthrm_idx, -1]
-            bosNum += max(self.solBEC.y[self.becrhoidx, -1], 0.0) #* pow(
-            #    self.solBEC.y[self.hidx, -1] / self.h0, 2
-            #)
+            bosNum += max(self.solBEC.y[self.becrhoidx, -1], 0.0)
         else:
             bosNum = self.solThr.y[nthrm_idx, -1]
         return np.nan_to_num(ferNum * 2.0 + 2.0 * bosNum, nan=0.0, posinf=0.0, neginf=0.0)

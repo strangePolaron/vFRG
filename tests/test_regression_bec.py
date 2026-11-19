@@ -4,25 +4,28 @@ import pytest
 import BECna as bec
 
 
+# BECAction pins Lambda0 = 10 (bcs/bec_action.py), so eb must stay above 100.
+# eb = 3758.83 is the first point of the plotTcBEC grid; beta = 9 sits just
+# below the BKT transition, beta = 500 deep in the superfluid phase.
 BEC_DIRECT = {
-    "eb": 3.0,
-    "beta": 1000.0,
-    "mu": 0.3,
+    "eb": 3758.830051004118,
+    "beta": 9.0,
+    "mu": 0.17,
     "mass": 1.0,
     "sol_status": 0,
-    "FinalNum": 0.007634233785371707,
-    "FinalRhoSF": 0.5786279878375121,
+    "FinalNum": 0.07993709114095406,
+    "FinalRhoSF": 0.9356798794067546,
 }
 
 BEC_FINDMU = {
-    "eb": 1.0,
+    "eb": 3758.830051004118,
     "beta": 500.0,
     "mass": 1.0,
     "targetNum": 1.0 / (4.0 * np.pi),
-    "mu": 1.0572961387634277,
+    "mu": 0.16360233271089092,
     "sol_status": 0,
-    "FinalNum": 0.07957851638824644,
-    "FinalRhoSF": 0.6556034723924156,
+    "FinalNum": 0.07957991210059902,
+    "FinalRhoSF": 0.9999980414562136,
 }
 
 

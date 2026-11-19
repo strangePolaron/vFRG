@@ -13,12 +13,21 @@ from bcs.mu_relax import (
     relaxed_find_mu,
 )
 from bcs.ode_safe import TerminationKind
-from tests.test_regression_bec import BEC_FINDMU
 from tests.test_regression_bcs import BCS_FINDMU
 
 
+# The relaxed BEC solver samples mu/eb down to 2e-4, which excludes the
+# sweep-scale eb of BEC_FINDMU; keep these checks at a smaller binding energy.
+RELAX_BEC = {
+    "eb": 200.0,
+    "beta": 500.0,
+    "mass": 1.0,
+    "targetNum": 1.0 / (4.0 * np.pi),
+}
+
+
 def test_mu_relax_bec_matches_bisect():
-    p = BEC_FINDMU
+    p = RELAX_BEC
     mu_bisect = bec_action.findMu(p["targetNum"], p["eb"], p["beta"], p["mass"], use_hint_cache=False)
     mu_relax = findMu_relax_bec(p["targetNum"], p["eb"], p["beta"], p["mass"])
     assert mu_relax == pytest.approx(mu_bisect, rel=1e-4, abs=1e-5)
@@ -35,7 +44,7 @@ def test_mu_relax_bcs_matches_bisect():
 
 
 def test_mu_relax_rejects_rho_floor_for_high_mu():
-    p = BEC_FINDMU
+    p = RELAX_BEC
     hi = p["eb"] / 2.0 - 1e-5
     ev = evaluate_mu_bec(p["eb"], p["beta"], p["mass"], hi, p["targetNum"])
     if ev.termination is TerminationKind.RHO_FLOOR:

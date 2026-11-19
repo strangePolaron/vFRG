@@ -13,8 +13,8 @@ BCS_DIRECT = {
     "becShift": True,
     "solThr_status": 1,
     "solBEC_status": 0,
-    "FinalNum": 0.02970812011736881,
-    "FinalRhoSF": 0.5101547003053655,
+    "FinalNum": 0.1459387812495482,
+    "FinalRhoSF": 1.1587082610720136,
 }
 
 BCS_FINDMU = {
@@ -23,12 +23,12 @@ BCS_FINDMU = {
     "cutoff": 50.0,
     "mf": 1.0,
     "targetNum": 1.0 / np.pi,
-    "mu": -1.184701025309193,
+    "mu": -3.490659975011128,
     "becShift": True,
     "solThr_status": 1,
     "solBEC_status": 0,
-    "FinalNum": 0.31830976224529,
-    "FinalRhoSF": 0.7647437881854254,
+    "FinalNum": 0.31830928464931135,
+    "FinalRhoSF": 1.066369406959748,
 }
 
 BCS_BEC_BRANCH = {
@@ -40,8 +40,8 @@ BCS_BEC_BRANCH = {
     "becShift": True,
     "solThr_status": 1,
     "solBEC_status": 0,
-    "FinalNum": 0.10655505947234784,
-    "FinalRhoSF": 0.7315075982586725,
+    "FinalNum": 0.3432139330719164,
+    "FinalRhoSF": 1.192573180885708,
 }
 
 

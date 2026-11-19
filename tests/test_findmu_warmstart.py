@@ -18,7 +18,7 @@ def test_bcs_findmu_mu_guess_matches_baseline():
 
 def test_bec_findmu_mu_guess_matches_baseline():
     target = 1.0 / (4.0 * np.pi)
-    eb, beta, mass = 1.0, 500.0, 1.0
+    eb, beta, mass = 3758.830051004118, 500.0, 1.0
     bec_action._bec_mu_hint.clear()
     mu0 = bec_action.findMu(target, eb, beta, mass, use_hint_cache=False)
     bec_action._bec_mu_hint.clear()

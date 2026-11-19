@@ -137,6 +137,11 @@ Every run answers one of these physics questions via RG integration (lowering th
 
 The codebase has **two parallel computation tracks** sharing infrastructure in the `bcs/` package:
 
+[![vFRG architecture: two tracks sharing the bcs/ package, wired through findMu, compose_sectors, and the RG sector layer](docs/architecture-light.svg#gh-light-mode-only)](docs/architecture-light.svg)
+[![vFRG architecture: two tracks sharing the bcs/ package, wired through findMu, compose_sectors, and the RG sector layer](docs/architecture-dark.svg#gh-dark-mode-only)](docs/architecture-dark.svg)
+
+*The RG wiring as a diagram — click to open it full size.*
+
 ```
                          ┌─────────────────────────────────────┐
                          │           USER / SCRIPTS            │

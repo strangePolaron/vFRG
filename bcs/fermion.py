@@ -214,6 +214,14 @@ class OuterBCSFermion(RGSector):
             return dZp + dZh
         return dZp
 
+    def dZmDiag(self):
+        coeff_dZm = 3.0 * self.rho * pow(self.yval("h") * self.yval("dfac"), 2) / (8.0 * self.mf)
+        dZmp = coeff_dZm * self.ebrs_p * self.k2p / (pow(self.ekp_cp, 4))
+        if self.holeinvolv:
+            dZmh = coeff_dZm * self.ebrs_h * self.k2h / (pow(self.ekh_cp, 4))
+            return dZmp + dZmh
+        return dZmp
+
     def dhRen(self):
         dZ = self.dZDiag()
         return -(1.0 / 2.0) * dZ * self.yval("h")
