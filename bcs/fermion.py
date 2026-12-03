@@ -234,7 +234,7 @@ class OuterBCSFermion(RGSector):
                 * self.yval("all")
                 / self.yval("avv")
             )
-            coeff = self.yval("all") * self.mf / (4.0 * np.pi * self.yval("rho"))
+            coeff =  self.mf / (4.0 * np.pi * self.yval("all") * self.yval("rho"))
             coth = -2.0 * nB(ek_sf, self.beta)
             return -1.0 * coeff * ek_sf * coth * self.yval("dfac")
         return 0.0
