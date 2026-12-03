@@ -252,7 +252,9 @@ class OuterBCSFermion(RGSector):
         self.upd(l)
         dy.data["eb"] = self.ebDiag()
         if self.zmSwitch:
-            dy.data["Zm"] = self.yval("Zm") * self.dZmDiag()
+            dZ_tmp = self.dZDiag()
+            dy.data["Zm"] = pow(self.yval("Zm"), 2) * self.dZmDiag() 
+            dy.data["Zm"] += dZ_tmp * (1-self.yval("Zm")) * self.yval("Zm")
         dy.data["h"] = self.dhRen()
         dy.data["g"] = self.gDiag()
         dy.data["ef"] = self.dEf
