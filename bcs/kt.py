@@ -24,7 +24,7 @@ class KT(RGSector):
         #print(prsData.data["iota"]*2.0*np.pi)
         #self.g = 1.0 / (4.0 * np.sqrt(3.0)) 
         self.nMax = nMax
-        vn = self.gn_init()
+        vn = self.gn_init(prsData.data["iota"])
         couplings = (CouplingSpec("lutK", float(lutK), Key.LUTK),) + tuple(
             CouplingSpec(f"g{idx + 1}", float(vn[idx])) for idx in range(self.nMax)
         )
@@ -34,10 +34,10 @@ class KT(RGSector):
     def scaldim(self, n: int):
         return np.double((n**2 * np.pi) / (self.ydata.value("lutK")))
 
-    def gn_init(self):
+    def gn_init(self, iota0: float):
         vn = np.zeros(self.nMax, dtype=np.double)
         for idx in range(self.nMax):
-            vn[idx] = self.g
+            vn[idx] = self.g * np.exp(self.scaldim(idx + 1) * np.log(iota0))
         return vn
 
     def yGen(self):
