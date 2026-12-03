@@ -39,7 +39,7 @@ class efDiag:
         self.eBosonThr = self.yval("eb") + self.ekb
         self.rho = 0.0
         if self.isBEC:
-            self.rho = self.yval("rho") / self.yval("avv")
+            self.rho = self.yval("rho")
         self.eFermi = np.sqrt(
             pow(self.ekf + self.ef_muf, 2) + self.rho * pow(self.yval("h") * self.yval("dfac"), 2)
         )
@@ -165,7 +165,7 @@ class OuterBCSFermion(RGSector):
         self.ek0h = self.k2h / (2.0 * self.mf) - (self.muf - self.yval("ef"))
         self.rho = 0.0
         if self.isBEC:
-            self.rho = self.yval("rho") / self.yval("avv")
+            self.rho = self.yval("rho") 
         self.ekp_cp = np.sqrt(pow(self.ek0p, 2) + self.rho * pow(self.yval("h") * self.yval("dfac"), 2))
         self.ekh_cp = np.sqrt(pow(self.ek0h, 2) + self.rho * pow(self.yval("h") * self.yval("dfac"), 2))
         self.nf_p = nF(self.ekp_cp, self.beta)
