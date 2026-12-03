@@ -13,7 +13,7 @@ import numpy as np
 from bcs.distributions import nB
 from bcs.keys import Key
 from bcs.kt import KT
-from bcs.sector import CouplingSpec, RGSector
+from bcs.sector import CouplingSpec, RGSector, bosonMass
 from bcs.state import RGState
 
 ydatakeysPrompt = ["g", "rho", "avv", "all"]
@@ -22,7 +22,8 @@ _xi_div_healingLength = float(1.0)
 
 class QuantumAction(RGSector):
     def __init__(self, prsdata: RGState, m, cutoff, lpar_init0, beta, g0, rho0, KTSwitch=True):
-        iota0 = (cutoff * np.exp(-1.0*lpar_init0) /(np.sqrt(2.0*m*g0*rho0))) * _xi_div_healingLength
+        mb0 = bosonMass(prsdata, m)
+        iota0 = (cutoff * np.exp(-1.0*lpar_init0) /(np.sqrt(2.0*mb0*g0*rho0))) * _xi_div_healingLength
         couplings = (
             CouplingSpec("g", g0, Key.G),
             CouplingSpec("rho", rho0, Key.RHO),
@@ -52,12 +53,16 @@ class QuantumAction(RGSector):
             tmp.remove("lutK")
             self.ydata.keysUpdAppend(tmp)
 
+    def mEff(self):
+        """Boson mass dressed by the fermionic mass flow, m * Zm."""
+        return bosonMass(self.ydata, self.m)
+
     def updInternalVar(self):
         self.all_div_avv_sqrt = np.sqrt(self.yval("all") / self.yval("avv"))
         self.k2 = pow(self.k, 2)
         self.dosCoeff = self.k2 / (2.0 * np.pi)
         if (self.k * np.sqrt(self.beta) > 1e-2) and (self.beta * self.k2*self.all_div_avv_sqrt)>1e-5:
-            self.ek = pow(self.k, 2) / (2.0 * self.m)
+            self.ek = pow(self.k, 2) / (2.0 * self.mEff())
             self.k2 = pow(self.k, 2)
             self.Ek = self.Ek_pole()
             self.nbval = -1.0 * nB(self.Ek, self.beta)
@@ -72,7 +77,7 @@ class QuantumAction(RGSector):
         #self.ktStart = self.ktStart or self.isKTstart()
 
     def updInfrared(self):
-        self.ek = 1.0 / (2.0 * self.m)
+        self.ek = 1.0 / (2.0 * self.mEff())
         self.Ek = self.all_div_avv_sqrt * np.sqrt(self.k2 * self.ek + 2.0 * self.yval("g") * self.yval("rho") * self.yval("avv"))
         self.nbval = 1.0 / (self.beta * self.Ek)
         self.coth = self.k + 2.0*self.nbval
@@ -128,11 +133,11 @@ class QuantumAction(RGSector):
             self.ydata.data["iota"] = self.healLength() * self.k * _xi_div_healingLength #/ (2.0 * np.pi)
 
     def lutK(self):
-        return self.m / (self.yval("rho") * self.yval("all")) / self.beta
+        return self.mEff() / (self.yval("rho") * self.yval("all")) / self.beta
 
     def drhoKT(self, dK):
         Kkt = self.lutK()
-        return -1.0 * self.m * dK / pow(Kkt, 2) / self.beta
+        return -1.0 * self.mEff() * dK / pow(Kkt, 2) / self.beta
 
     def contribute(self, l, dy: RGState):
         self.upd(l)
@@ -166,7 +171,7 @@ class QuantumAction(RGSector):
         return -2.0 * self.yval("g") * dZleg, self.yval("rho") * dZleg
 
     def healLength(self):
-        return np.sqrt(1.0 / (2.0 * self.m * self.yval("g") * self.yval("rho") * self.yval("avv")))
+        return np.sqrt(1.0 / (2.0 * self.mEff() * self.yval("g") * self.yval("rho") * self.yval("avv")))
 
     def isKTstart(self):
         return self.healLength() <= ((2.0 * np.pi) / self.k)

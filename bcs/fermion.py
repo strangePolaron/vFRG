@@ -91,8 +91,9 @@ ydatakeysPrompt = ["eb", "ef", "g", "h", "dfac", "rhoF"]
 
 
 class OuterBCSFermion(RGSector):
-    def __init__(self, prsdata: RGState, mf, beta, gFF, mu, cutoff, lpar=0.0, h=1.0):
+    def __init__(self, prsdata: RGState, mf, beta, gFF, mu, cutoff, lpar=0.0, h=1.0, zmSwitch=False):
         self.efSwitch = True
+        self.zmSwitch = zmSwitch
         self.muf = mu
         self.mf = mf
         self.efx2mf = 0.0
@@ -110,6 +111,8 @@ class OuterBCSFermion(RGSector):
             CouplingSpec("dfac", 1.0, Key.DFAC),
             CouplingSpec("rhoF", 0.0, Key.RHO_F),
         )
+        if zmSwitch:
+            couplings = couplings + (CouplingSpec("Zm", 1.0, Key.ZM),)
         super().__init__(prsdata, couplings)
         self.ydatakeys = self.coupling_names
         self.yval = lambda x: self.ydata.value(x)
@@ -248,6 +251,8 @@ class OuterBCSFermion(RGSector):
     def contribute(self, l, dy: RGState):
         self.upd(l)
         dy.data["eb"] = self.ebDiag()
+        if self.zmSwitch:
+            dy.data["Zm"] = self.yval("Zm") * self.dZmDiag()
         dy.data["h"] = self.dhRen()
         dy.data["g"] = self.gDiag()
         dy.data["ef"] = self.dEf

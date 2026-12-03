@@ -10,7 +10,7 @@
 import numpy as np
 from bcs.distributions import nB
 from bcs.keys import Key
-from bcs.sector import CouplingSpec, RGSector
+from bcs.sector import CouplingSpec, RGSector, bosonMass
 from bcs.state import RGState
 
 ydatakeysPrompt = ["g", "eb", "nthrm"]
@@ -34,17 +34,21 @@ class ThermalBoson(RGSector):
     def isCondensing(self):
         return (self.yval("eb") < -1e-2 * self.yval("g")) and (self.yval("g") > 0)
 
+    def mEff(self):
+        """Boson mass dressed by the fermionic mass flow, m * Zm."""
+        return bosonMass(self.ydata, self.m)
+
     def reNorm(self, dZleg=0.0):
         return -1.0 * self.yval("eb") * dZleg, -2.0 * self.yval("g") * dZleg
 
     def ekCalc(self):
-        self.ekval = pow(self.cutoff, 2) * np.exp(-2.0 * self.lpar) / (2.0 * self.m)
+        self.ekval = pow(self.cutoff, 2) * np.exp(-2.0 * self.lpar) / (2.0 * self.mEff())
 
     def nbCalc(self):
         self.nbval = -1.0 * nB(self.ekval + self.yval("eb"), self.beta)
 
     def dosCalc(self):
-        self.dosCoeff = self.ekval * self.m / np.pi
+        self.dosCoeff = self.ekval * self.mEff() / np.pi
 
     def lp_g(self):
         return -1.0 * pow(self.yval("g"), 2) * (1.0 + 2.0 * self.nbval) / (2.0 * (self.ekval + self.yval("eb")))
@@ -78,13 +82,19 @@ class ThermalBoson(RGSector):
 
 
 class ThrterminFunc:
-    def __init__(self, m, beta, gidx, ebidx):
+    def __init__(self, m, beta, gidx, ebidx, zmidx=-1):
         self.terminal = True
         self.direction = -1.0
         self.m = m
         self.beta = beta
         self.gidx = gidx
         self.ebidx = ebidx
+        self.zmidx = zmidx
 
     def __call__(self, _, y):
-        return max(-1.0 * self.m * y[self.gidx], self.beta * y[self.ebidx] / (self.m * abs(y[self.gidx]))) + 1e-4
+        # Zm is read from the ODE vector, not from the state: the event is
+        # evaluated at trial points, where the state has not yet been updated.
+        m = self.m
+        if self.zmidx >= 0:
+            m = m * float(y[self.zmidx])
+        return max(-1.0 * m * y[self.gidx], self.beta * y[self.ebidx] / (m * abs(y[self.gidx]))) + 1e-4

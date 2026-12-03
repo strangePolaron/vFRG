@@ -14,6 +14,16 @@ from bcs.state import RGState
 MergeHook = Callable[[RGState, RGState], None]
 
 
+def bosonMass(state: RGState, m0: float) -> float:
+    """Boson mass used by the flow: m0 times the flowing factor Zm.
+
+    Zm is registered by the fermion sector only when its switch is on; when the
+    coupling is absent the bare mass is returned unchanged, so the pure bosonic
+    (BEC) action is untouched.
+    """
+    return m0 * state.data.get(Key.ZM.value, 1.0)
+
+
 @dataclass(frozen=True)
 class CouplingSpec:
     """Declares one RG coupling: string name, initial value, optional Key enum link."""

@@ -28,8 +28,9 @@ def myexp_IR(x):
         return np.exp(x)
 
 class BCSAction:
-    def __init__(self, eb0, beta, mu, cutoff, mf=1.0, h=100.0, max_ode_steps=None):
+    def __init__(self, eb0, beta, mu, cutoff, mf=1.0, h=100.0, max_ode_steps=None, zmSwitch=False):
         self.efSwitch = False
+        self.zmSwitch = zmSwitch
         self.KTswitch = True
 
         self.lpar = 0.0
@@ -45,7 +46,7 @@ class BCSAction:
         self.eb_vac = eb0
         self.ydata = RGState()
         self.bcsFer = fermion.OuterBCSFermion(
-            self.ydata, self.mf, self.beta, self.gFF0, self.muf, self.cutoff, self.lpar, self.h
+            self.ydata, self.mf, self.beta, self.gFF0, self.muf, self.cutoff, self.lpar, self.h, zmSwitch=zmSwitch
         )
         self.bcsFer.efSwitch = self.efSwitch
         self.thrBos = thermal.ThermalBoson(
@@ -66,7 +67,10 @@ class BCSAction:
         self.efidx = key_index(keys, Key.EF)
         self.hidx = key_index(keys, Key.H)
 
-        self.terminFuncThr = thermal.ThrterminFunc(self.mb, self.beta, self.thrgidx, self.threbidx)
+        self.thrzmidx = key_index(keys, Key.ZM) if Key.ZM.value in keys else -1
+        self.terminFuncThr = thermal.ThrterminFunc(
+            self.mb, self.beta, self.thrgidx, self.threbidx, zmidx=self.thrzmidx
+        )
         self.y0Thr = self.ydata.ylst()
         self.step_limit_hit = False  # [ode-max-steps]
         self.step_limit_hit_thr = False  # [ode-max-steps]
@@ -182,16 +186,16 @@ class BCSAction:
         return np.nan_to_num(ferNum * 2.0 + 2.0 * bosNum, nan=0.0, posinf=0.0, neginf=0.0)
 
 
-def findMu(targetNum, eb, beta, cutoff, mass, mu_guess=None, use_hint_cache=True):
+def findMu(targetNum, eb, beta, cutoff, mass, mu_guess=None, use_hint_cache=True, zmSwitch=False):
     mu0 = targetNum * np.pi / mass
     lo = -1.0 * eb / 2.0 + 1e-7
     hi = mu0 * 10
-    cache_key = (float(eb), float(cutoff), float(mass), float(targetNum))
+    cache_key = (float(eb), float(cutoff), float(mass), float(targetNum), bool(zmSwitch))
     if mu_guess is None and use_hint_cache:
         mu_guess = _bcs_mu_hint.get(cache_key)
 
     def func(mui):
-        bcsact = BCSAction(eb, beta, mui, cutoff, mass)
+        bcsact = BCSAction(eb, beta, mui, cutoff, mass, zmSwitch=zmSwitch)
         return bcsact.FinalNum() - targetNum
 
     def on_bracket_fail(_, __, lft, rht):
