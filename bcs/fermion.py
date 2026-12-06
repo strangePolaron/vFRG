@@ -218,10 +218,21 @@ class OuterBCSFermion(RGSector):
         return dZp
 
     def dZmDiag(self):
-        coeff_dZm = 3.0 * self.rho * pow(self.yval("h") * self.yval("dfac"), 2) / (8.0 * self.mf)
-        dZmp = coeff_dZm * self.ebrs_p * self.k2p / (pow(self.ekp_cp, 4))
+        dlt2 = self.rho * pow(self.yval("h") * self.yval("dfac"), 2)
+        coeff_dZm = 3.0 * dlt2 / 2.0
+        k2p_div_2m = self.k2p / (2.0 * self.mf)
+        dZmp = coeff_dZm * self.ebrs_p * k2p_div_2m / (pow(self.ekp_cp, 4))
+        frac1coeff = self.dosp * pow(self.yval("h"), 2)
+        frac1 = (3.0 * dlt2 * k2p_div_2m + self.ek0p * pow(self.ekp_cp, 2)) / (8.0 * pow(self.ekp_cp, 4))
+        frac2 = self.beta * pow(self.ek0p, 2) * k2p_div_2m * self.ebrs_p / (4.0 * pow(self.ekp_cp, 2))
+        dZmp += self.beta * self.secsq_p * (frac1coeff * frac1 + frac2)
         if self.holeinvolv:
-            dZmh = coeff_dZm * self.ebrs_h * self.k2h / (pow(self.ekh_cp, 4))
+            k2h_div_2m = self.k2h / (2.0 * self.mf)
+            dZmh = coeff_dZm * self.ebrs_h * k2h_div_2m / (pow(self.ekh_cp, 4))
+            frac1coeff = self.dosh * pow(self.yval("h"), 2)
+            frac1 = (3.0 * dlt2 * k2h_div_2m + self.ek0h * pow(self.ekh_cp, 2)) / (8.0 * pow(self.ekh_cp, 4))
+            frac2 = self.beta * pow(self.ek0h, 2) * k2h_div_2m * self.ebrs_h / (4.0 * pow(self.ekh_cp, 2))
+            dZmh += self.beta * self.secsq_h * (frac1coeff * frac1 + frac2)
             return dZmp + dZmh
         return dZmp
 
