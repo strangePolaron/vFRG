@@ -93,7 +93,7 @@ ydatakeysPrompt = ["eb", "ef", "g", "h", "dfac", "rhoF"]
 class OuterBCSFermion(RGSector):
     def __init__(self, prsdata: RGState, mf, beta, gFF, mu, cutoff, lpar=0.0, h=1.0,
                  zmSwitch=False, gorkovSwitch=False):
-        self.efSwitch = True
+        self.efSwitch = False
         self.zmSwitch = zmSwitch
         self.gorkovSwitch = gorkovSwitch
         self.muf = mu
