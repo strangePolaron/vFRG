@@ -54,6 +54,7 @@ class BECAction:
         self.terminFunc = quantum.BECterminFunc(self.mb, self.beta, self.rhoidx, self.allidx, self.avvidx)
         self.y0 = self.ydata.ylst()
         self.step_limit_hit = False  # [ode-max-steps]
+        self.sol = None              # stays None if the solve raises
         try:
             # [ode-max-steps]
             result = solve_rg_ivp(
@@ -94,6 +95,8 @@ class BECAction:
 
     def FinalRhoSF(self):
         # [mu-relax-ode-safe] all-floor stop: SF exhausted, report all as 0; completed: final all
+        if self.sol is None:
+            return float(0.0)
         kind = classify_bec_termination(self)
         if kind in (
             TerminationKind.ALL_FLOOR,
@@ -108,6 +111,8 @@ class BECAction:
         return np.nan_to_num((self.sol.y[self.allidx, -1]), nan=0.0, posinf=0.0, neginf=0.0)
 
     def FinalNum(self):
+        if self.sol is None:
+            return float(0.0)
         assert self.ydata.keysUpd is not None, "ydata.keysUpd is not updated (FinalNum)"
         return np.nan_to_num(self.sol.y[self.rhoidx, -1], nan=0.0, posinf=0.0, neginf=0.0)
 

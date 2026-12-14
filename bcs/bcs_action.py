@@ -207,7 +207,20 @@ def findMu(targetNum, eb, beta, cutoff, mass, mu_guess=None, use_hint_cache=True
     def on_bracket_fail(_, __, lft, rht):
         print(f"{eb:.2f},\t{beta:.2f},\tvalues:{lft:.2f},\t{rht:.2f},\tmupos:{lo:.2f},\t{hi:.2f},\ttargetNum={targetNum:.2f},")
 
-    root = bisect_with_guess(func, lo, hi, xtol=1e-6, mu_guess=mu_guess, on_bracket_fail=on_bracket_fail)
-    if use_hint_cache:
+    # Primary: the sweep-grade finder -- local bracket around the hint, then an
+    # upward walk to the next stable root, then a coarse scan; a root counts only
+    # if the residual is small AND the compressibility dN/dmu is positive.
+    from bcs.mu_root import find_mu
+    root, _dev, _path = find_mu(func, lo, hi, hint=mu_guess, xtol=1e-6,
+                                dev_tol=5e-2, require_positive=True)
+    if not np.isfinite(root):
+        # last resort: plain bisection (may land on an unstable branch, which is
+        # what the compressibility check above is there to avoid)
+        try:
+            root = bisect_with_guess(func, lo, hi, xtol=1e-6, mu_guess=mu_guess,
+                                     on_bracket_fail=on_bracket_fail)
+        except ValueError:
+            root = float("nan")
+    if use_hint_cache and np.isfinite(root):
         _bcs_mu_hint[cache_key] = root
     return root
