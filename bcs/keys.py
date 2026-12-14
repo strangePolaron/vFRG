@@ -17,6 +17,7 @@ class Key(StrEnum):
     LUTK = "lutK"
     IOTA = "iota"
     ZM = "Zm"
+    HGORKOV = "hGorkov"
 
 
 def key_index(keys_upd: list[str], key: Key | str) -> int:
