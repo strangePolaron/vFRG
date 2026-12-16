@@ -6,11 +6,12 @@ Do not unify with bec_action.bareInt, which uses a different formula.
 """
 
 import numpy as np
+from types import SimpleNamespace
 
-from bcs.ode_integrate import DEFAULT_MAX_ODE_STEPS, solve_rg_ivp  # [ode-max-steps]
+from bcs.ode_integrate import DEFAULT_MAX_ODE_STEPS, solve_rg_ivp, solve_rg_ivp_switch  # [ode-max-steps]
 from bcs import fermion, quantum, thermal
 from bcs.keys import Key, key_index
-from bcs.merge_hooks import bec_clamp_hook, h_renorm_hook_bec, make_h_renorm_hook_thr, kt_hook_bec
+from bcs.merge_hooks import bec_clamp_hook, h_renorm_hook_bec, make_h_renorm_hook_thr, kt_hook_bec, frozen_mask_hook
 from bcs.mu_root import bisect_with_guess
 from bcs.sector import compose_sectors
 from bcs.state import RGState
@@ -118,9 +119,17 @@ class BCSAction:
             self.becallidx = key_index(keys, Key.ALL)
             self.becavvidx = key_index(keys, Key.AVV)
             self.terminFuncBEC = quantum.BECterminFunc(self.mb, self.beta, self.becrhoidx, self.becallidx, self.becavvidx)
+            self.alFreezeFunc = quantum.ALfreezeFunc(self.becallidx)
             self.y0BEC = self.ydata.ylst()
             # [ode-max-steps]
-            bec_result = solve_rg_ivp(
+            def pin_frozen(y):
+                y = np.asarray(y, dtype=float).copy()
+                # pin A_l strictly inside the frozen branch (the event root can
+                # land a hair above AL_FLOOR and re-enter the unfrozen RHS)
+                y[self.becallidx] = quantum.AL_FLOOR * (1.0 - 1e-9)
+                return y
+
+            bec_result = solve_rg_ivp_switch(
                 self.spfEqn,
                 (np.double(self.solThr.t[-1]), np.double(20.0)),
                 self.y0BEC,
@@ -128,12 +137,17 @@ class BCSAction:
                 rtol=1e-7,
                 atol=1e-7,
                 min_step=1e-12,
-                events=self.terminFuncBEC,
+                events=[self.terminFuncBEC, self.alFreezeFunc],
+                switch_event_index=1,
+                restart_events=self.terminFuncBEC,
+                switch_transform=pin_frozen,
+                fallback_tol=1e-8,
                 max_ode_steps=max_ode_steps or DEFAULT_MAX_ODE_STEPS,
             )
             self.solBEC = bec_result.sol
             self.step_limit_hit_bec = bec_result.step_limit_hit
             self.step_limit_hit = self.step_limit_hit_thr or self.step_limit_hit_bec
+            self.alFrozen = bool(self.solBEC.y[self.becallidx, -1] <= quantum.AL_FLOOR)
 
     def thrEqn(self, l, ylst):
         self.ydata.update(ylst)
@@ -151,12 +165,13 @@ class BCSAction:
             self.ydata,
             l,
             [self.becBos, self.bcsFer],
-            hooks=[h_renorm_hook_bec, kt_hook_bec],
+            hooks=[h_renorm_hook_bec, kt_hook_bec, frozen_mask_hook],
         )
 
     def FinalRhoSF(self):
         if self.becShift and self.solBEC.status == 0:
-            return np.nan_to_num(float(self.solBEC.y[self.becallidx, -1]), nan=0.0, posinf=0.0, neginf=0.0)
+            al = np.nan_to_num(float(self.solBEC.y[self.becallidx, -1]), nan=0.0, posinf=0.0, neginf=0.0)
+            return 0.0 if al <= quantum.AL_FLOOR else al
         return float(0.0)
 
     def FinalNum(self):
@@ -186,6 +201,20 @@ class BCSAction:
             bosNum += max(self.solBEC.y[self.becrhoidx, -1], 0.0)
         else:
             bosNum = self.solThr.y[nthrm_idx, -1]
+            # rest of the thermal-boson number: modes below k_end = Lambda e^{-l_end}
+            # (the flow stops at lparmax), with the renormalized dimer gap eb_end:
+            #   (m_eff T / 2pi) ln[ (1 - e^{-beta (eb + k_end^2/(2 m_eff))})
+            #                       / (1 - e^{-beta eb}) ]
+            if Key.EB.value in keys and Key.ZM.value in keys:
+                l_end = float(self.solThr.t[-1])
+                k2_end = self.cutoff ** 2 * np.exp(-2.0 * l_end)
+                eb_end = float(self.solThr.y[key_index(keys, Key.EB), -1])
+                meff = self.mb * float(self.solThr.y[key_index(keys, Key.ZM), -1])
+                if eb_end > 0.0 and np.isfinite(eb_end) and meff > 0:
+                    # small k_end^2/(2 m_eff T) form:
+                    #   (m_eff T/2pi) ln[1 + beta k^2/(2 m_eff) / (e^{beta eb}-1)]
+                    bosNum += meff / (2.0 * np.pi * self.beta) * np.log1p(
+                        (self.beta * k2_end / (2.0 * meff)) / np.expm1(self.beta * eb_end))
         return np.nan_to_num(ferNum * 2.0 + 2.0 * bosNum, nan=0.0, posinf=0.0, neginf=0.0)
 
 

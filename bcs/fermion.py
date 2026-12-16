@@ -317,7 +317,10 @@ class OuterBCSFermion(RGSector):
             t1 = q * ek0 * b * secsq_e / (8.0 * E**2)
             t2 = q * b * b * k2 * secsq_e * tanh_e / (16.0 * self.mf * E)
         else:
-            t1 = self.mf * pow(self.yval("h"), 2) * b * secsq_e / (8.0 * np.pi)
+            # E = |ek0| here; keep the sign of ek0 so that the particle and
+            # hole sectors cancel (necessary when the shell approaches the
+            # Fermi surface: ek0 -> 0+ for the particle, ek0 -> 0- for hole)
+            t1 = np.sign(ek0) * self.mf * pow(self.yval("h"), 2) * b * secsq_e / (8.0 * np.pi)
             t2 = 0.0
         return t1 - t2
 
@@ -365,6 +368,8 @@ class OuterBCSFermion(RGSector):
 
     def dDfac(self):
         if self.isBEC:
+            if self.yval("dfac") <= 1e-10:      # dfac frozen once it decays away
+                return 0.0
             ek_bos = self.k2Boson / (4.0 * self.mf)
             ek_sf = np.sqrt(
                 ek_bos * (ek_bos + 2.0 * self.yval("g") * self.yval("avv") * self.yval("rho"))
@@ -457,7 +462,7 @@ class OuterBCSFermion(RGSector):
                 # condensed: Zm frozen, the bubble goes into A_l and 1/A_v
                 bl, bv = self.dABDiag()
                 dy.data["Zm"] = 0.0
-                if "all" in dy.data:
+                if "all" in dy.data and not self.ydata.data.get("alFrozen", 0.0):
                     dy.data["all"] += bl
                 if "avv" in dy.data:
                     dy.data["avv"] += -1.0 * pow(self.yval("avv"), 2) * bv

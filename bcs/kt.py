@@ -54,6 +54,10 @@ class KT(RGSector):
         dy_new.data["iota"] = dy.data["iota"]
         self.eqRHS_ydata(l, dy_new)
         dy_new.data["iota"] = 0.0
+        if self.ydata.data.get("alFrozen", 0.0):
+            # vortex RHS masked in the small-A_l regime (still computed above)
+            for kk in dy_new.data:
+                dy_new.data[kk] = 0.0
         return dy_new
 
     def eqRHS_ydata(self, _, dy: RGState):
