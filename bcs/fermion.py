@@ -336,6 +336,19 @@ class OuterBCSFermion(RGSector):
                + 2.0 * k2 * ek0 * ek0 * dlt2 / m * M4)
         return q * Dnn, q * Daa
 
+    def _DsumSector(self, q, ek0, E, tanh_e, secsq_e, k2):
+        """Condensed: q*(Dnn + Daa), one sector, pre-cancelled.
+
+        A3 + B3 = -k^2 xi^2/(2 m^2) and A4 + B4 = 0, so the Delta^2 terms
+        cancel algebraically.  This avoids adding the separate large Dnn and
+        Daa pieces near xi -> 0.
+        """
+        m = self.mf
+        M2, M3, _M4 = self._moments(E, tanh_e, secsq_e)
+        Dsum = (-(3.0 * k2 + 2.0 * m * ek0) / (2.0 * m) * M2
+                - 2.0 * k2 * ek0 * ek0 / m * M3)
+        return q * Dsum
+
     def dZmDiag(self):
         """Uncondensed branch: pre-cancelled Dnn + dz, summed over the shells."""
         tot = 0.0
@@ -353,7 +366,7 @@ class OuterBCSFermion(RGSector):
         bl = bv = 0.0
         for q, ek0, E, th, sq, k2 in self._bubbleSectors():
             dnn, daa = self._DnnDaaSector(q, ek0, E, th, sq, k2)
-            bl -= dnn + daa
+            bl -= self._DsumSector(q, ek0, E, th, sq, k2)
             bv -= dnn - daa
         # Conversion into the boson basis: the bubble is the p^2 coefficient of
         # the fermion pair against eps = p^2/(4 mf), while the A's multiply the
