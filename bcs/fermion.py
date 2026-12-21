@@ -383,13 +383,14 @@ class OuterBCSFermion(RGSector):
         if self.isBEC:
             if self.yval("dfac") <= 1e-10:      # dfac frozen once it decays away
                 return 0.0
-            ek_bos = self.k2Boson / (4.0 * self.mf)
+            zm = self.yval("Zm") if self.zmSwitch else 1.0
+            ek_bos = self.k2Boson / (4.0 * self.mf * zm)
             ek_sf = np.sqrt(
                 ek_bos * (ek_bos + 2.0 * self.yval("g") * self.yval("avv") * self.yval("rho"))
                 * self.yval("all")
                 / self.yval("avv")
             )
-            coeff =  self.mf / (4.0 * np.pi * self.yval("all") * self.yval("rho"))
+            coeff =  zm * self.mf / (4.0 * np.pi * self.yval("all") * self.yval("rho"))
             coth = -2.0 * nB(ek_sf, self.beta)
             return -1.0 * coeff * ek_sf * coth * self.yval("dfac")
         return 0.0
