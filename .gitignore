@@ -1,0 +1,10 @@
+.venv/
+.uv-cache/
+*.nosync
+__pycache__/
+*.pyc
+.DS_Store
+.mplconfig/
+.mplcache/
+Results/phase100/out/_demo_*
+Results/phase100/out/_test_*
