@@ -1,567 +1,255 @@
-# Vortices Functional Renormalization Group
+# vFRG: Vortices Functional Renormalization Group
 
-An FRG project focusing on 2D bosons which provides a unified method dealing with the BKT physics.
+Python implementation of the vortices functional renormalization group for the two-dimensional Bose gas and the BEC–BCS crossover at fixed total density. The flow follows the superfluid fraction $A_{l,k}$, the quasi-condensate density $\rho_{0,k}$, the vortex fugacity $y_k$, and the fermion-pair (dimer) couplings as the momentum cutoff $\Lambda$ is lowered, and returns the total density, the infrared superfluid fraction, and the input data for the phase diagrams (BKT boundary, quasi-condensate onset, stiffness maps).
 
-## Table of Contents
+## Contents
 
-- [Installation](#installation)
-- [Cluster (miniconda)](#cluster-miniconda)
+- [What the Code Computes](#what-the-code-computes)
+- [Requirements and Installation](#requirements-and-installation)
 - [Quick Start](#quick-start)
-- [What the Project Computes](#what-the-project-computes)
-- [Architecture](#architecture)
-- [Module Map](#module-map)
-- [RGState: Shared Data Backbone](#rgstate-shared-data-backbone)
-- [Adding a New Coupling](#adding-a-new-coupling)
-- [BCS Track Workflow](#bcs-track-workflow)
-- [BEC Track Workflow](#bec-track-workflow)
-- [Subsystem Roles](#subsystem-roles)
-- [Chemical Potential Root-Finding (`findMu`)](#chemical-potential-root-finding-findmu)
-- [Entry Points](#entry-points)
-- [Tc Sweep Pipeline](#tc-sweep-pipeline)
+- [Repository Layout](#repository-layout)
+- [Physics Conventions](#physics-conventions)
+- [BCS Track](#bcs-track)
+- [BEC Track](#bec-track)
+- [Library API](#library-api)
+- [RG Sector Framework](#rg-sector-framework)
+- [Adding a Coupling](#adding-a-coupling)
+- [Root Shim Modules](#root-shim-modules)
+- [Scripts, Data, and Figures](#scripts-data-and-figures)
 - [Testing](#testing)
 - [Design Invariants](#design-invariants)
 
----
+## What the Code Computes
 
-## Installation
+Two tracks share one package, `bcs/`:
 
-This project is organized by [uv](https://github.com/astral-sh/uv).
+| Track | Orchestrator | Physics |
+|---|---|---|
+| BCS | `BCSAction` (`bcs/bcs_action.py`) | Two-component fermions with a bosonic dimer field at fixed total density: fermion outer-layer flow and thermal boson flow, followed by an optional quantum vortex phase |
+| BEC | `BECAction` (`bcs/bec_action.py`) | Pure two-dimensional Bose gas: a single quantum boson flow with the vortex sector |
 
-Install uv with our standalone installers:
+Per flow:
 
-```bash
-# On macOS and Linux.
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
+| Quantity | Call | Returns |
+|---|---|---|
+| Total density (BCS track) | `BCSAction.FinalNum()` | $N_\text{tot}$ at the end of the flow (fermions plus bosons, spin factor 2) |
+| Quasi-condensate density (BEC track) | `BECAction.FinalNum()` | $\rho_{0,k\to 0}$ at the end of the flow |
+| Infrared superfluid fraction $A_{l,k\to 0}$ | `FinalRhoSF()` (both classes) | $A_l$ if the flow ends in the superfluid phase, $0$ otherwise |
+| Chemical potential at fixed density | `bcs_findMu(...)`, `bec_findMu(...)` | Root of $N(\mu) = N_\text{target}$ |
+| Phase diagram | `scripts/calc/sweep_grid*.py` | $A_l$ over a grid of $(x, T)$, stored as `grid.npz` |
 
-```bash
-# On Windows.
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
+The superfluid stiffness of the manuscript is built from $A_l$ and endpoint quantities: the plotted dimensionless stiffness is $2A_{l,k\to 0}\rho_{0,k\to 0}/(Z_m n_\text{tot})$.
 
-Install with homebrew:
+## Requirements and Installation
 
-```bash
-# With Homebrew
-brew install uv
-```
-
-Sync dependencies:
-
-```bash
-uv sync
-```
-
----
-
-## Cluster (miniconda)
-
-Local development uses **uv**; HPC batch jobs use **miniconda** via `jobscript-cn.sh` (no `uv` on compute nodes).
-
-**One-time setup on the login node:**
+- Python $\ge 3.14$ (`.python-version`).
+- [uv](https://docs.astral.sh/uv/) for the environment. Dependencies: `numpy`, `scipy`, `matplotlib`, `tqdm`; `pytest` is the optional extra `dev`.
 
 ```bash
-module load miniforge/24.11-E-L   # miniconda-compatible module on this cluster
-bash setup-miniconda-env.sh
+uv sync --extra dev
+.venv/bin/python -c "import bcs"
 ```
 
-**Submit Tc sweeps from the repo root:**
-
-```bash
-sbatch jobscript-cn.sh           # both plotTc.py and plotTcBEC.py
-sbatch jobscript-cn.sh bcs       # BCS crossover only
-sbatch jobscript-cn.sh bec       # BEC BKT only
-```
-
-Outputs:
-
-| Track | Pickle | Figure |
-|-------|--------|--------|
-| BCS | `Results/bcs-effixed-KToff.pickle` | `Results/bcs-effixed-KToff.png` |
-| BEC | `Results/bec.pickle` | `Results/bec.png` |
-
-**Login-node smoke test** (after `conda activate vfrg-py310`):
-
-```bash
-export PYTHONPATH="$(pwd):${PYTHONPATH:-}"
-python -c "import bcs, numpy, scipy, matplotlib, tqdm"
-```
-
----
+All commands below run from the repository root with the project interpreter `.venv/bin/python`.
 
 ## Quick Start
 
-After installation, run one of the main pipelines:
+Demo scripts (each imports `scripts/_bootstrap.py`, which resolves paths against the repository root, puts the script folders on `sys.path`, and changes the working directory to `Results/phase100/`):
 
 ```bash
-# 2D BEC-BCS crossover (superfluid stiffness phase diagram)
-uv run plotTc.py
-
-# 2D BEC BKT transition
-uv run plotTcBEC.py
+.venv/bin/python scripts/demo/demo_bec_flow.py   # one BEC flow: density root and A_l
+.venv/bin/python scripts/demo/demo_bcs_flow.py   # one BCS flow: density root and A_l
+.venv/bin/python scripts/demo/demo_sweep.py      # tiny 4x4 BEC sweep -> Results/phase100/out/_demo_bec_tiny/grid.npz
+.venv/bin/python scripts/demo/demo_plot.py       # stiffness map from Results/phase100/out/final100_bcs_x30/grid.npz
+.venv/bin/python -m pytest tests/                # test suite
 ```
 
-| Command | Track | Output |
-|---------|-------|--------|
-| `uv run plotTc.py` | BCS–BEC crossover | `Results/bcs-effixed-KToff.pickle` + `.png` |
-| `uv run plotTcBEC.py` | Pure BEC / BKT | `Results/bec.pickle` + `.png` |
-| `uv run scripts/demo_bcs.py` | BCS | Density map over `(μ, T)` |
-| `uv run scripts/demo_bec.py` | BEC | RG trajectory plot (`ρ`, `A_v`, `A_l`, `y_k`) |
-| `uv run scripts/demo_kt.py` | KT only | Standalone Kosterlitz–Thouless flow |
-| `uv run pytest tests/` | — | Regression and unit tests |
+Demo outputs go to `Results/phase100/out/_demo_*` and are not manuscript data. A production $100\times100$ grid sweep takes hours; start from the demos and from `scripts/README.md`, which lists the production commands and the per-figure pipelines.
 
-**Library imports** (preferred after refactor):
-
-```python
-from bcs import BCSAction, BECAction, RGState, bcs_findMu, bec_findMu
-```
-
-Root-level modules (`BCSna.py`, `BECna.py`, `parsey.py`, etc.) are backward-compatible shims.
-
----
-
-## What the Project Computes
-
-Every run answers one of these physics questions via RG integration (lowering the momentum cutoff Λ, RG "time" `l = log(Λ/k)`):
-
-| Question | API | Returns |
-|----------|-----|---------|
-| Total density at fixed `(ε_B, T, μ)` | `BCSAction(...).FinalNum()` | Scalar `n_tot` |
-| Superfluid stiffness fraction `A_{l,k} = ρ_s/ρ_{0,k}` | `.FinalRhoSF()` | Scalar (0 if no superfluid) |
-| Chemical potential for target density | `findMu(targetNum, ...)` | `μ` via bisection |
-| Phase diagram over `(ε_B, T)` | `plotTc.py` / `plotTcBEC.py` | 2D grid → pickle + plot |
-
----
-
-## Architecture
-
-The codebase has **two parallel computation tracks** sharing infrastructure in the `bcs/` package:
-
-[![vFRG architecture: two tracks sharing the bcs/ package, wired through findMu, compose_sectors, and the RG sector layer](docs/architecture-light.svg#gh-light-mode-only)](docs/architecture-light.svg)
-[![vFRG architecture: two tracks sharing the bcs/ package, wired through findMu, compose_sectors, and the RG sector layer](docs/architecture-dark.svg#gh-dark-mode-only)](docs/architecture-dark.svg)
-
-*The RG wiring as a diagram — click to open it full size.*
+## Repository Layout
 
 ```
-                         ┌─────────────────────────────────────┐
-                         │           USER / SCRIPTS            │
-                         └─────────────────────────────────────┘
-                    ┌────────────┬──────────────┬───────────────┐
-                    │            │              │               │
-              demo_bcs.py  demo_bec.py   plot_tc.py      plot_tc_bec.py
-                    │            │              │               │
-                    ▼            ▼              ▼               ▼
-              BCSna shim   BECna shim      plotTc.py       plotTcBEC.py
-                    │            │         (sweep logic)  (sweep logic)
-                    └─────┬──────┴──────────────┴───────────────┘
-                          ▼
-                    ┌─────────── bcs/ package ───────────┐
-                    │  bcs_action.py    bec_action.py  │  ← orchestrators
-                    │  fermion.py       quantum.py     │  ← RG subsystems
-                    │  thermal.py       kt.py          │
-                    │  state.py  keys.py  distributions│  ← infrastructure
-                    └──────────────────────────────────┘
+.
+├── bcs/                       physics library
+├── scripts/
+│   ├── _bootstrap.py          shared path setup (ROOT, DATA, sys.path, cwd, MPLCONFIGDIR)
+│   ├── demo/                  minimal runnable examples
+│   ├── calc/                  grid sweeps, Tc, boundary, full-range scans
+│   ├── plot/                  figure scripts (read stored data)
+│   └── edge_search/           Fig. 1 edge and Maxwell equal-area pipeline
+├── tests/                     pytest suite
+├── Results/phase100/
+│   ├── out/                   grids, column files, figures, stiffness_data/
+│   └── edge_search/           edge-hit tables, scan JSON, Fig. 1 outputs
+├── *.py (root)                backward-compatible shims
+└── *.nb                       archived Mathematica notebooks
 ```
 
-| Track | Orchestrator | Phases | Physics |
-|-------|--------------|--------|---------|
-| **BCS** | `BCSAction` | Thermal → optional BEC | Fermion–boson crossover, pairing |
-| **BEC** | `BECAction` | Single quantum | Pure bosons, BKT/KT vortex flow |
+Package modules:
 
----
+| Module | Role |
+|---|---|
+| `bcs/bcs_action.py` | `BCSAction`: thermal phase plus optional quantum phase; BCS `findMu` |
+| `bcs/bec_action.py` | `BECAction`: single quantum boson flow; BEC `findMu` |
+| `bcs/fermion.py` | `OuterBCSFermion`: outer-layer fermion flow ($\epsilon_f$, $g$, $h$, $\rho_F$, $Z_m$, `dfac`) |
+| `bcs/thermal.py` | `ThermalBoson`: pre-condensation boson flow ($g$, $\epsilon_b$, $n_\text{thrm}$) and the condensation event |
+| `bcs/quantum.py` | `QuantumAction`: quantum boson flow ($g$, $\rho$, $A_v$, $A_l$, $\iota$), healing length, termination events |
+| `bcs/kt.py` | `KT`: Kosterlitz–Thouless vortex sector (`lutK`, $g_1$, ...); $g_1 = y_k$ is the vortex fugacity |
+| `bcs/sector.py` | `CouplingSpec`, `RGSector`, `compose_sectors` |
+| `bcs/state.py` | `RGState`: keyed coupling state and ODE-vector conversion |
+| `bcs/merge_hooks.py` | post-merge corrections: $h$ renormalization, KT feed, frozen-$A_l$ mask |
+| `bcs/keys.py` | `Key` enum and `key_index` |
+| `bcs/distributions.py` | Fermi and Bose distribution functions `nF`, `nB` |
+| `bcs/mu_root.py` | density-root helpers: warm-start bracket, walk, compressibility check |
+| `bcs/mu_relax.py` | `findMu_relax_bcs`, `findMu_relax_bec`: relaxed secant root finding with branch recovery |
+| `bcs/ode_integrate.py` | `solve_rg_ivp`, `solve_rg_ivp_switch`: LSODA with an RHS-evaluation budget |
+| `bcs/ode_safe.py` | floor clamps, termination classification, validity checks |
 
-## Module Map
+## Physics Conventions
 
-| Root shim | Package module | Role |
-|-----------|----------------|------|
-| `BCSna.py` | `bcs/bcs_action.py` | BCS-side RG orchestrator |
-| `BECna.py` | `bcs/bec_action.py` | BEC-side RG orchestrator |
-| `outerBCS.py` | `bcs/fermion.py` | Outer-layer BCS fermion RG |
-| `thermBos.py` | `bcs/thermal.py` | Thermal boson RG (pre-condensation) |
-| `quantumBos.py` | `bcs/quantum.py` | Quantum BEC boson RG + KT hook |
-| `RigidBallRG.py` | `bcs/kt.py` | Kosterlitz–Thouless vortex sector |
-| `parsey.py` | `bcs/state.py` | `RGState` container (`parseData` alias) |
-| `plotTc.py` | `scripts/plot_tc.py` | BCS Tc sweep driver |
-| `plotTcBEC.py` | `scripts/plot_tc_bec.py` | BEC Tc sweep driver |
+Established by `scripts/calc/sweep_grid.py`; use these when calling the library from new scripts.
 
-Supporting modules: `bcs/sector.py` (`RGSector`, `CouplingSpec`, `compose_sectors`), `bcs/merge_hooks.py` (cross-sector merge hooks), `bcs/keys.py`, `bcs/distributions.py`, `bcs/mu_root.py`.
+- RG time $l = \log(\Lambda/k)$; the momentum shell is $k = \Lambda e^{-l}$.
+- Binding energy from the coupling parameter: $\epsilon_B = \exp[2(\ln 2 - \gamma) - 2x]$, with $\gamma$ the Euler constant.
+- **BCS track**: $x = \log(k_{F,n} a_F)$, $\beta = 2/T$ with $T$ in units of $E_F = k_{F,n}^2/(2m_F) = 1/2$ ($m_F = 1$, $k_{F,n} = 1$), total density $n_\text{tot} = k_{F,n}^2/(2\pi) = 1/(2\pi)$, cutoff $\Lambda = 200$, $h = 100$. The library chemical potential is $\mu$; the analysis scripts quote $\mu_F/E_F = 2\mu$.
+- **BEC track**: $x = \log(k_n a_B)$, $\beta = 1/T$ where $T$ is the temperature in units of $k_n^2/m$ ($m = 1$, $k_n^2 = 1$), density $n = 1/(4\pi)$, cutoff $\Lambda = 10$.
 
----
+## BCS Track
 
-## RGState: Shared Data Backbone
+`BCSAction(eb0, beta, mu, cutoff, mf=1.0, h=100.0, max_ode_steps=None, zmSwitch=False, gorkovSwitch=False)` runs the flow at construction; observables read the stored solutions. The bare coupling is
 
-All RG integrations share one keyed state object (`bcs/state.py`):
+$$ \frac{1}{g_0} = \frac{1}{\mathrm{bareInt}(\epsilon_{B,0}, m_f, \Lambda)} + \frac{\epsilon_{B,0}}{h^2}, \qquad \mathrm{bareInt}(\epsilon_B, m, \Lambda) = \left[\frac{m}{2\pi}\log\frac{\sqrt{m\epsilon_B}}{\sqrt{\Lambda^2 + m\epsilon_B}}\right]^{-1}. $$
 
-```
-RGState
-├── _data: dict[str, float]     ← all coupling values (eb, g, rho, ...)
-└── _keys_upd: list[str]        ← order for ODE vector ↔ array conversion
-```
+### Flow Phases
 
-**Workflow:**
+Two stages, both LSODA with `rtol = atol = 1e-7`, `min_step = 1e-12`, $l \in [0, 20]$:
 
-1. **Construction** — Subsystems register keys at init time:
-   - `OuterBCSFermion` → `eb`, `ef`, `g`, `h`, `dfac`, `rhoF`
-   - `ThermalBoson` → appends `g`, `eb`, `nthrm`
-   - `QuantumAction` → appends `g`, `rho`, `avv`, `all` (+ KT keys if active)
-
-2. **Integration** — `scipy.integrate.solve_ivp` sees a flat array:
-   - `ydata.ylst()` exports state vector (uses `_keys_upd` order)
-   - `ydata.update(arr)` unpacks after each RHS evaluation
-
-3. **Merging derivatives** — Always by key name, never by array index:
-   ```python
-   dy = dybcs.add_by_key(dyThr)   # NOT positional sum
-   ```
-
-**Critical rule:** Two states with identical `_data` but different `_keys_upd` order must produce the same physics when merged.
-
----
-
-## Adding a New Coupling
-
-All physics subsystems inherit from **`RGSector`** (`bcs/sector.py`). Adding a coupling is localized to the owning sector unless the orchestrator needs it for events, observables, or merge hooks.
-
-### Pipeline (sector-based)
-
-```
- 1. Physics          Derive ∂(newkey)/∂l (e.g. mfPopov.nb for quantum sector)
-        │
-        ▼
- 2. CouplingSpec     Add to sector __init__ couplings tuple
-        │
-        ▼
- 3. contribute       Implement dy.data["newkey"] = ... in contribute(l, dy)
-        │
-        ▼
- 4. keys.py          Add Key enum entry (only if orchestrator/events need it)
-        │
-        ▼
- 5. merge_hooks      Add hook in bcs/merge_hooks.py only for cross-sector corrections
-        │
-        ▼
- 6. Tests            pytest regression
-```
-
-**Rule of thumb:** declare with `CouplingSpec`, flow in `contribute`, merge via `compose_sectors`.
-
-### Subsystem ownership
-
-| Subsystem | Module | Base class | Typical couplings |
-|-----------|--------|------------|-------------------|
-| Fermion (outer BCS) | `bcs/fermion.py` | `RGSector` | `eb`, `ef`, `g`, `h`, `dfac`, `rhoF` |
-| Thermal boson | `bcs/thermal.py` | `RGSector` | `g`, `eb`, `nthrm` |
-| Quantum BEC | `bcs/quantum.py` | `RGSector` | `g`, `rho`, `avv`, `all` |
-| KT vortex sector | `bcs/kt.py` | `RGSector` | `lutK`, `g1`, `g2`, … |
-
-Quantum-sector flow equations are typically derived in `mfPopov.nb` and ported to `contribute` in `bcs/quantum.py`.
-
-### BCS-track registration order
-
-Subsystems construct in fixed order inside `BCSAction.__init__`; each calls `RGSector._register` via `CouplingSpec`:
-
-```
-OuterBCSFermion  →  eb, ef, g, h, dfac, rhoF
-ThermalBoson     →  g, eb, nthrm  (shared keys update in place)
-QuantumAction    →  g, rho, avv, all  (Phase 2 only, if becShift)
-KT               →  lutK, g1, …  (when healLength ≤ 2π/k)
-```
-
-Orchestrator phases use `compose_sectors` with hooks from `bcs/merge_hooks.py`:
-
-```python
-compose_sectors(state, l, [bcsFer, thrBos], hooks=[make_h_renorm_hook_thr(h0)])
-```
-
-### When `keys.py` is required vs optional
-
-**Add a `Key` enum entry when:**
-
-- `bcs_action.py` or `bec_action.py` calls `key_index(keys, Key.YOUR_KEY)` for events or observables
-- A merge hook reads `Key.YOUR_KEY`
-
-**Optional when:**
-
-- The coupling is used only inside one sector's `contribute`
-- Precedent: KT `g1`, `g2` use string names; only `LUTK` is in the enum
-
-### Example: adding `dfac` today
-
-```python
-# bcs/fermion.py — CouplingSpec registers on init; contribute writes flow
-couplings = (
-    ...
-    CouplingSpec("dfac", 1.0, Key.DFAC),
-    ...
-)
-
-def contribute(self, l, dy):
-    ...
-    dy.data["dfac"] = self.dDfac()   # only nonzero when isBEC=True
-
-# bcs/keys.py — only because Key.DFAC is used in typed access
-DFAC = "dfac"
-
-# No bcs_action.py change — dfac consumed inside fermion propagators
-```
-
-See `tests/test_sector.py` for a minimal dummy-coupling example.
-
-### Checklist
-
-```
-□ Derive ∂ζ/∂l (e.g. in mfPopov.nb for quantum sector)
-□ Add "zeta" to owning subsystem's ydatakeysPrompt + dataAppend initial value
-□ Implement dy.data["zeta"] = ... in that subsystem's dylst()
-□ Add Key.ZETA = "zeta" in keys.py if BCSAction/BECAction needs key_index
-□ Update bcs_action.py: dZ / merge corrections, events, FinalNum/FinalRhoSF if needed
-□ Add or extend pytest regression case
-```
-
-### Common pitfalls
-
-| Pitfall | Consequence | Fix |
-|---------|-------------|-----|
-| Edit `keys.py` only, no `dataAppend` | Key missing from ODE vector | Register in owning subsystem first |
-| Register in wrong subsystem | `add_by_key` strict merge fails | Put registration where `dylst` computes the derivative |
-| New key not in `keysUpd` | `ylst()` / `update()` skip it | Pass key list to `dataAppend(..., self.ydatakeys)` |
-| Merge by array index | Wrong physics if `keysUpd` orders differ | Always use `add_by_key`, never positional sum |
-
----
-
-## BCS Track Workflow
-
-`BCSAction` in `bcs/bcs_action.py` runs a **two-stage** RG flow when condensation triggers.
-
-### Initialization
-
-```
-INPUTS: eb0, beta (=1/T), mu, cutoff, mf (= fermion mass), h (= pairing scale)
-
-1. bareInt(eb0, mf, cutoff)  →  g₀  (BCS-specific formula + h² correction)
-2. RGState() created; subsystems register keys
-3. OuterBCSFermion + ThermalBoson constructed
-4. solve_ivp(thrEqn, l ∈ [0, 20], events=ThrterminFunc)
-```
-
-### Phase 1: Thermal (`thrEqn`)
-
-Each RHS call:
-
-```
-1. ydata.update(ylst)
-2. bcsFer.dylst(l, dybcs)     ← fermion outer-layer (k-shells, Matsubara loops)
-3. thrBos.dylst(l, dyThr)     ← thermal boson (∂g, ∂eb, ∂nthrm)
-4. dy = dybcs.add_by_key(dyThr)
-5. Apply h-renormalization: dZ corrections to eb, g; nthrm × (h/h₀)²
-6. return dy.ylst()
-```
-
-**Termination event** (`ThrterminFunc`):
-
-```
-max(-m·g,  β·eb / (m·|g|)) + ε  crosses zero
-```
-
-When `solThr.status == 1` → `becShift = True` → Phase 2 starts.
-
-### Phase 2: Quantum BEC (`spfEqn`) — optional
-
-```
-1. rho_init = -eb / g  (from terminal thermal state)
-2. bcsFer.BECcritUpd(True)  — switch fermion propagators to BEC mode
-3. QuantumAction constructed (KTSwitch=True)
-4. solve_ivp(spfEqn, l ∈ [l_thermal_end, 20], events=BECterminFunc)
-```
-
-Phase 2 merges quantum boson + fermion derivatives with BEC-specific corrections (eb and nthrm frozen).
-
-### BCS State Machine
-
-```
-                    ┌──────────────┐
-                    │  INIT        │
-                    └──────┬───────┘
-                           ▼
-              ┌────────────────────────┐
-              │  THERMAL INTEGRATION   │
-              │  thrEqn                │
-              └────────────┬───────────┘
-                           │
-              ┌────────────┴────────────┐
-              │                         │
-     solThr.status ≠ 1          solThr.status == 1
-     (no condensation)           (ThrterminFunc fired)
-              │                         │
-              ▼                         ▼
-     becShift=False              BEC INTEGRATION
-     use solThr for obs.          spfEqn (+ optional KT)
-```
+1. **Thermal phase** (`thrEqn`): sectors `OuterBCSFermion` and `ThermalBoson`, with the hook `make_h_renorm_hook_thr(h0)`. The event `ThrterminFunc` fires when $\max(-m g,\ \beta \epsilon_b/(m|g|)) + 10^{-4}$ crosses zero, where $m = m_b$ or $m_b Z_m$ when $Z_m$ flows. `becShift` is true when this event fired (`solThr.status == 1`) and the step-limit budget was not exhausted.
+2. **Quantum phase** (`spfEqn`, only if `becShift`): `QuantumAction` is built from the terminal thermal state with $\rho_\text{init} = -\epsilon_b/g$, and the fermion propagators switch to BEC mode (`BECcritUpd(True)`). Sectors `[QuantumAction, OuterBCSFermion]`; hooks `[h_renorm_hook_bec, kt_hook_bec, frozen_mask_hook]`. Two terminal events: `BECterminFunc` (numerical floor on $A_v$ and $\rho$) and `ALfreezeFunc` ($A_l$ reaches `AL_FLOOR` $= 2\times10^{-4}$). When `ALfreezeFunc` fires, the integration restarts at that point in the frozen-$A_l$ limit: the small-$A_l$ RHS is used, $A_l$ is held fixed, and the vortex sector and $\iota$ are masked (`alFrozen = True`).
 
 ### Observables
 
-```python
-FinalNum():
-  if becShift:
-    ferNum = solBEC[rhoF];  bosNum = solThr[nthrm] + max(rho,0)·(h/h₀)²
-  else:
-    ferNum = solThr[rhoF];  bosNum = solThr[nthrm]
-  return 2·ferNum + 2·bosNum
+- `FinalNum()` returns $2(\text{fermion number} + \text{boson number})$. On the condensed branch the boson number is the thermal `nthrm` at the end of the thermal phase plus $\max(\rho, 0)$; if the quantum integration ended by an event, the fermion number is completed from the last state by the analytic infrared terms. On the non-condensed branch, the thermal-boson number receives, when $Z_m$ flows (`zmSwitch=True`), the contribution of modes below $k_\text{end} = \Lambda e^{-l_\text{end}}$ with the renormalized dimer gap and mass.
+- `FinalRhoSF()` returns $A_{l,k\to 0}$ if `becShift` is true, `solBEC.status == 0`, and the value exceeds `AL_FLOOR`; otherwise $0$.
 
-FinalRhoSF():
-  if becShift and solBEC.status == 0:
-    return solBEC[all]    # A_{l,k}
-  else:
-    return 0.0
-```
+## BEC Track
 
----
+`BECAction(eb2boson0, beta, mu, m=1.0, max_ode_steps=None)`:
 
-## BEC Track Workflow
+- cutoff hard-wired to $\Lambda = 10$; the constructor asserts $m\epsilon_{B,0} > \Lambda^2 = 100$;
+- bare coupling $g_0 = [(m/2\pi)\log(\sqrt{m\epsilon_{B,0}}/\Lambda)]^{-1}$;
+- initial condensate density $\rho_\text{init} = \max(\mu/g_0, 0)$;
+- one `QuantumAction` with `KTSwitch=True`, composed with `kt_hook_bec`;
+- LSODA on $l \in [0, 40]$ with the same tolerances; event `BECterminFunc` stops at the numerical floor (`BEC_TERM_FLOOR` $= 2\times10^{-5}$);
+- `FinalNum()` returns the endpoint $\rho$; `FinalRhoSF()` returns the endpoint $A_{l,k\to 0}$, or $0$ when the flow is missing, stops at a floor, or ends with status $-1$.
 
-`BECAction` in `bcs/bec_action.py` is simpler — **single-stage** quantum flow:
-
-```
-INPUTS: eb2boson0, beta, mu, m
-
-1. cutoff = √(m · eb)
-2. g0 = bareInt(eb + μ, m, cutoff)   ← BEC-specific formula (≠ BCS bareInt)
-3. rho_init = max(μ/g0, 0)
-4. QuantumAction only (no fermion, no thermal phase)
-5. solve_ivp(eqn, l ∈ [0, 20], events=BECterminFunc)
-
-FinalNum()   → sol.y[rho]
-FinalRhoSF() → sol.y[all]  (0 if event fired or integration failed)
-```
-
----
-
-## Subsystem Roles
-
-| Module | Class | Per RG step (`dylst`) |
-|--------|-------|------------------------|
-| `fermion.py` | `OuterBCSFermion` | k-shell integration (particle/hole/boson), self-consistent `ef` diagnostic via Matsubara loops, outputs ∂eb, ∂g, ∂h, ∂ef, ∂dfac, ∂rhoF |
-| `thermal.py` | `ThermalBoson` | `ek = Λ² e^{-2l}/(2m)`, Bose occupation `nB(ek+eb,β)` drives ∂g, ∂eb, ∂nthrm |
-| `quantum.py` | `QuantumAction` | Quasi-particle pole `E_k`, condensate/vertex flows ∂ρ, ∂g, ∂all, ∂avv; activates KT when healing length ξ ≤ 2π/k |
-| `kt.py` | `KT` | Vortex coupling hierarchy: ∂lutK, ∂g₁, ∂g₂, … (nonlinear KT equations) |
-| `distributions.py` | `nF`, `nB` | Fermi/Bose Matsubara distribution functions |
-
-**KT activation** (inside `QuantumAction`):
-
-```
-healLength = 1 / √(2m·g·ρ·avv)
-if healLength <= 2π/k:
-    ktStart = True  →  KT.eqRHS_ydata contributes to derivative
-```
-
----
-
-## Chemical Potential Root-Finding (`findMu`)
-
-Both tracks fix density by bisection. Each evaluation runs a **full RG integration**.
+## Library API
 
 ```python
-# BCS
-from bcs import bcs_findMu as findMu
-mu = findMu(targetNum, eb, beta, cutoff, mass)
-
-# BEC
-from bcs import bec_findMu as findMu
-mu = findMu(targetNum, ebBos, beta, mass)
+from bcs import (
+    BCSAction, BECAction,
+    bcs_bareInt, bec_bareInt, bcs_findMu, bec_findMu,
+    findMu_relax_bcs, findMu_relax_bec,
+    RGState, RGSector, CouplingSpec, compose_sectors,
+    Key, key_index, nB, nF, TerminationKind,
+)
 ```
 
-**Warm-start:** In Tc sweeps (`plotTc.py`), `mu_guess` from the previous β point narrows the bisection bracket. Module-level hint caches (`_bcs_mu_hint`, `_bec_mu_hint`) also persist across calls with the same `(eb, cutoff, mass, targetNum)`.
-
----
-
-## Entry Points
-
-### Demo scripts
-
-```bash
-# BCS density map over (μ, T)
-uv run scripts/demo_bcs.py
-
-# BEC RG trajectory curves
-uv run scripts/demo_bec.py
-
-# Standalone KT flow (no full Action wrapper)
-uv run scripts/demo_kt.py
-```
-
-### Single-point library usage
+Root finders:
 
 ```python
-from bcs import BCSAction, BECAction
-
-# BCS: density and superfluid stiffness at one point
-action = BCSAction(eb0=1.2, beta=200.0, mu=-0.22, cutoff=3.0, mf=1.0)
-n_tot = action.FinalNum()
-rho_sf = action.FinalRhoSF()
-bec_branch = action.becShift   # True if thermal phase hit condensation event
-
-# BEC: condensate density at one point
-bec = BECAction(eb2boson0=3.0, beta=1000.0, mu=0.3, m=1.0)
-n = bec.FinalNum()
-rho_sf = bec.FinalRhoSF()
+bcs_findMu(targetNum, eb, beta, cutoff, mass, mu_guess=None,
+           use_hint_cache=True, zmSwitch=False, gorkovSwitch=False)
+bec_findMu(targetNum, ebBos, beta, mass, mu_guess=None, use_hint_cache=True)
 ```
 
----
+- `bcs_findMu` brackets $\mu \in [-\epsilon_B/2 + 10^{-7},\ 10\,n_\text{target}\pi/m]$, uses `mu_root.find_mu` (local bracket around the hint, upward walk, coarse scan; a root counts only if the residual is small and the compressibility $dN/d\mu > 0$), and falls back to plain bisection. The module-level hint cache is keyed by $(eb, \Lambda, m, N_\text{target}, \mathrm{zmSwitch}, \mathrm{gorkovSwitch})$.
+- `bec_findMu` brackets $\mu \in [\epsilon_B\times10^{-30},\ 0.1\epsilon_B]$ and bisects at tolerance $10^{-5}$; its hint cache is keyed by $(eb, m, N_\text{target})$.
+- `findMu_relax_bcs` and `findMu_relax_bec` replace plain bisection with a relaxed secant iteration and branch recovery, under an evaluation budget (`RelaxLimits`, default `max_evals=25`).
 
-## Tc Sweep Pipeline
+Sweeps do not call the stock finders: for $Z_m$-on BCS flows the stock upper bracket can collapse to NaN, so `scripts/calc/sweep_grid.py` and `sweep_grid_ext.py` use their own NaN-aware, warm-started root finder. A flow that returns NaN or exhausts its ODE budget is treated as an invalid point, never as $N = 0$.
 
-Production phase-diagram runs parallelize over binding energy `eb` rows:
+ODE budget: `max_ode_steps` caps RHS evaluations per `solve_ivp` call; the default is `DEFAULT_MAX_ODE_STEPS = 5000`. `sweep_grid_ext.py` raises it to `BCS_ODE_BUDGET = 100000` for the BCS sweeps, and `scan_full_range_final_v2.py` retries with $300\,000$, $600\,000$, and $1\,200\,000$. When the budget is exceeded, `step_limit_hit` is set and the solution is a truncated record, not a converged flow.
 
-```
-PARAMETER GRIDS (defined at import in plotTc.py / plotTcBEC.py)
-  BCS: eblst × betalst  (~101 × ~10000 points)
-  BEC: eblst × betalst  (~250 × ~15000 points)
+## RG Sector Framework
 
-SWEEP (12-worker multiprocessing Pool)
-  for each eb row:
-    mu_hint = None
-    for each beta:
-      μ = findMu(..., mu_guess=mu_hint)    ← warm-start across T
-      mu_hint = μ
-      ρ_sf = Action(...).FinalRhoSF()
-    return row
+- `RGState` (`bcs/state.py`) stores coupling values in `_data` (a dict) and their ODE order in `_keys_upd`. `to_array()` and `update()` convert between the two representations; `add_by_key()` adds derivatives by name and raises on a key-set mismatch.
+- `CouplingSpec(name, initial, key=None)` declares one coupling; `key` links it to a `Key` enum member.
+- `RGSector` (`bcs/sector.py`) is the base class of every physics subsystem. Its constructor registers the sector's `CouplingSpec` tuple with the shared state, appending names to `_keys_upd` unless `append_keys=False`. `contribute(l, dy)` writes this sector's derivatives into a zeroed buffer; `contribute_post(l, dy)` receives the merged derivative and returns an optional correction.
+- `compose_sectors(state, l, sectors, hooks=...)` loops over the sectors, merges their contributions with `add_by_key`, applies the hooks in order, then adds the `contribute_post` results, and returns the derivative vector.
 
-OUTPUT
-  rhogrid → Results/*.pickle → pcolormesh
-  BCS axes: log(k_F a)  vs  k_B T / E_F
-  BEC axes: 1/(k_n a)²  vs  k_B T m / k_n²
-```
+Sector contribution summary:
 
-BCS sweep validates density: if `|√(FinalNum · 2π) - kF| > 0.05`, the point is discarded (returns 0).
+| Sector | Module | Couplings | Derivatives written |
+|---|---|---|---|
+| `OuterBCSFermion` | `bcs/fermion.py` | `eb`, `ef`, `g`, `h`, `dfac`, `rhoF`, plus `Zm` when `zmSwitch=True` | fermion density, pairing, $h$, $Z_m$, `dfac`, `rhoF`, $\epsilon_f$ |
+| `ThermalBoson` | `bcs/thermal.py` | `g`, `eb`, `nthrm` | $g$, $\epsilon_b$, $n_\text{thrm}$ with $n_B(\epsilon_k + \epsilon_b)$ |
+| `QuantumAction` | `bcs/quantum.py` | `g`, `rho`, `avv`, `all`, `iota`, plus KT keys when `KTSwitch=True` | $\rho_{0,k}$, $g$, $A_v$, $A_l$, $\iota$; feeds the KT sector |
+| `KT` | `bcs/kt.py` | `lutK`, $g_1, \dots, g_{n_\text{Max}}$ | the vortex coupling hierarchy |
 
----
+The frozen-$A_l$ branch is internal to `QuantumAction`: once $A_l \le$ `AL_FLOOR`, the small-$A_l$ RHS is used, $dA_l/dl = 0$ is enforced by `frozen_mask_hook`, and the vortex sector is masked.
+
+## Adding a Coupling
+
+1. **Derive** the flow equation $\partial \zeta/\partial l$.
+2. **Declare**: add `CouplingSpec("zeta", initial, Key.ZETA)` to the owning sector's `couplings` tuple in its `__init__`. Registration with the shared state is automatic.
+3. **Flow**: write the derivative in the sector's `contribute(l, dy)`, for example `dy.data["zeta"] += ...`.
+4. **Cross-sector terms**: if the derivative needs the merged result of other sectors, add it in `contribute_post()` or in a hook in `bcs/merge_hooks.py`, and pass the hook to `compose_sectors` from the orchestrator.
+5. **Key enum** (`bcs/keys.py`): add an entry only if the orchestrator, an event, an observable, or a merge hook reads the coupling via `key_index(keys, Key.ZETA)`. A coupling used only inside one sector can stay a plain string (precedent: KT $g_1$).
+6. **Tests**: add or extend a pytest case; `tests/test_sector.py` contains a minimal dummy-coupling example.
+
+`compose_sectors` merges by key name, so a new coupling never has to match array positions in another derivative buffer. Keys appear in `_keys_upd` in the order the sectors are constructed.
+
+## Root Shim Modules
+
+| Root module | Re-exports |
+|---|---|
+| `BCSna.py` | `bcs.bcs_action` |
+| `BECna.py` | `bcs.bec_action` |
+| `outerBCS.py` | `bcs.fermion` |
+| `thermBos.py` | `bcs.thermal` |
+| `quantumBos.py` | `bcs.quantum` |
+| `RigidBallRG.py` | `bcs.kt` |
+| `parsey.py` | `bcs.state.RGState`, `parseData` |
+
+New code should import from `bcs`. `main.py` is a placeholder. The Mathematica notebooks at the root (`newAnsatzG6-reduced.nb`, `p2Corr-recalc.nb`, `p2Correction.nb`) are not part of the Python flow.
+
+## Scripts, Data, and Figures
+
+- `scripts/README.md` — script layout, demo commands, sweep command line, and the per-figure data-to-plot pipeline.
+- `Results/phase100/out/` — sweep directories (`grid.npz`, `col_XXX.npz`, `params.txt`), `figs_q2/`, `fig-for-prep/`, and `stiffness_data/`.
+- `Results/phase100/edge_search/` — Fig. 1 tables (`edge_hit_temperatures*.npz` and `.csv`), scan JSON files, `mu_bec0_line.csv`, and `README_edge_hit.md` with the edge and Maxwell definitions.
+- `Results/phase100/out/stiffness_data/README.txt` — provenance, column definitions, and masks for the stiffness-panel inputs.
+
+Scripts resolve all paths through `scripts/_bootstrap.py`, which changes the working directory to `Results/phase100/`. Relative paths such as `out/...` inside the scripts are therefore relative to that directory, not to the repository root.
 
 ## Testing
 
 ```bash
-uv run pytest tests/
+.venv/bin/python -m pytest tests/
 ```
 
 | Test file | Covers |
-|-----------|--------|
-| `test_regression_bcs.py` | Golden `FinalNum`, `FinalRhoSF`, `solThr`/`solBEC` status for BCS cases |
-| `test_regression_bec.py` | Same for BEC track |
-| `test_state_merge.py` | `add_by_key` ignores `keysUpd` order |
-| `test_findmu_warmstart.py` | Bisection hint correctness |
-| `test_distributions.py` | `nF`/`nB` numerical limits |
+|---|---|
+| `test_regression_bcs.py` | Fixed-parameter BCS flows: `becShift`, solution status, `FinalNum`, `FinalRhoSF`, `findMu` |
+| `test_regression_bec.py` | Fixed-parameter BEC flows: status, `FinalNum`, `FinalRhoSF`, `findMu` |
+| `test_findmu_warmstart.py` | `findMu` with and without a warm-start hint |
+| `test_mu_root.py` | `bcs.mu_root.find_mu` bracket walk and root selection |
+| `test_mu_relax.py` | Relaxed chemical-potential solvers |
+| `test_ode_integrate.py` | RHS-budget wrapper |
+| `test_ode_safe.py` | Clamp, termination classification, and validity helpers |
+| `test_state_merge.py` | `add_by_key` ignores `_keys_upd` order |
+| `test_sector.py` | Sector framework and a minimal dummy coupling |
+| `test_distributions.py` | `nF`, `nB` numerical limits |
 
-Regression tests lock numerical outputs after refactors — run them after any physics or integration change.
-
----
+The regression tests encode stored numerical outputs; update them only when a physics or integration change is intended.
 
 ## Design Invariants
 
-These constraints emerged from the `bcs/` package refactor and must be preserved:
-
-1. **Separate `bareInt` formulas** — BCS (`bcs_action.py`) and BEC (`bec_action.py`) use different bare coupling expressions. Do not unify them.
-
-2. **Key-based derivative merge** — Use `add_by_key()`, never assume `keysUpd` order matches between derivative buffers.
-
-3. **No RHS/`upd(l)` caching** — k-scale derived quantities go stale if `upd(l)` is skipped across RHS steps, even when `l` is unchanged.
-
-4. **Root shims for compatibility** — Prefer `from bcs import ...` in new code; root modules re-export from `bcs/`.
+1. **Separate bare couplings.** `bcs_action.bareInt` and `bec_action.bareInt` are different functions; do not unify them.
+2. **Merge by key.** Use `RGState.add_by_key` (through `compose_sectors`); never add derivative arrays positionally.
+3. **One key, one owner.** Register a coupling in the sector whose `contribute` computes its derivative; a key that must be read by the orchestrator goes into `Key`.
+4. **Recompute on every RHS call.** Momentum-scale and state-dependent quantities are recomputed from the current state inside each RHS call (`upd(l)`); they are not cached across calls.
+5. **Invalid is not zero.** A non-finite flow or an exhausted ODE budget is an invalid point in the sweeps; only a physical normal-phase outcome sets $A_l = 0$.
+6. **Frozen-$A_l$ regime.** The small-$A_l$ limit is part of the flow: $A_l$ stops at `AL_FLOOR`, its derivative is zeroed, and the vortex sector is masked.
+7. **Root shims stay.** Root-level modules re-export from `bcs/` for backward compatibility.
