@@ -1,0 +1,33 @@
+[
+ {
+  "x": 2.5,
+  "mu0": {
+   "T": 0.004532281932948438,
+   "mu": 1.0070800781239658e-05,
+   "N_left": 0.026117767627935523,
+   "N_right": 0.006136986345440126,
+   "dt": 91.1,
+   "ok": true
+  }
+ },
+ {
+  "x": 2.75,
+  "mu0": {
+   "T": 0.0027473795024061886,
+   "mu": 6.103515624973553e-07,
+   "N_left": 0.015679534015166998,
+   "N_right": 0.003657576200390845,
+   "dt": 115.0,
+   "ok": true
+  }
+ },
+ {
+  "x": 3.0,
+  "mu0": {
+   "ok": false,
+   "error": "RuntimeError('refine_bec2: no stable True above guess=0.0012872314453125')",
+   "tb": "ut[k] = solve()\n             ~~~~~^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 135, in solve\n    T1 = T1 + step; f1 = f(T1)\n                         ~^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 131, in f\n    r = edge(eb, T, cache[\"g\"]); cache[\"g\"] = r[\"mu\"]; return r[\"mu\"]\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 35, in edge\n    return L.refine_bec2(eb, T, g)\n           ~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/edge_lib.py\", line 628, in refine_bec2\n    raise RuntimeError(f'refine_bec2: no stable True above guess={guess}')\nRuntimeError: refine_bec2: no stable True above guess=0.0012872314453125\n",
+   "dt": 0.9
+  }
+ }
+]

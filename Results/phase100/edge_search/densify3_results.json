@@ -1,0 +1,187 @@
+[
+ {
+  "x": 0.05,
+  "bec": {
+   "T": 0.636381369060254,
+   "mu": 0.29392913937568665,
+   "N_left": 4.8624131393331105,
+   "N_right": 2.122700540989177,
+   "mu_min": 0.42002951223860113,
+   "N_min": 0.9999481998602524,
+   "kind": "dip-minimum",
+   "dt": 116.5,
+   "ok": true
+  },
+  "max": {
+   "T": 0.5411171756146893,
+   "mu": -0.15840665891766548,
+   "N_left": 2.638864963176292,
+   "N_right": 0.6906776067610516,
+   "mu_left": -0.5832656720231859,
+   "mu_right": 0.8075954424595755,
+   "area": -2.2709191189018707e-05,
+   "dt": 42.4,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.1,
+  "bec": {
+   "ok": false,
+   "error": "ValueError('f(a) and f(b) must have different signs')",
+   "tb": "Traceback (most recent call last):\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 149, in worker\n    out[k] = bec_dip_root(eb, Tlo, Thi, g)\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 77, in bec_dip_root\n    Tr = brentq(f, Tlo, Thi, xtol=1e-5, rtol=1e-6, maxiter=40)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\nValueError: f(a) and f(b) must have different signs\n",
+   "dt": 7.5
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\")",
+   "tb": "     ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\n",
+   "dt": 6.5
+  }
+ },
+ {
+  "x": 0.15,
+  "bec": {
+   "T": 0.5814250033664958,
+   "mu": 0.3514399898052216,
+   "N_left": 3.73231248896252,
+   "N_right": 1.6055857136012386,
+   "mu_min": 0.6223557769778801,
+   "N_min": 0.9999999649479793,
+   "kind": "dip-minimum",
+   "dt": 99.5,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\")",
+   "tb": "     ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\n",
+   "dt": 8.3
+  }
+ },
+ {
+  "x": 0.2,
+  "bec": {
+   "T": 0.5780207376820867,
+   "mu": 0.4271393823623657,
+   "N_left": 3.2702268909624572,
+   "N_right": 1.4521572431615075,
+   "mu_min": 0.6313375062741985,
+   "N_min": 1.0000102213017827,
+   "kind": "dip-minimum",
+   "dt": 112.2,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\")",
+   "tb": "     ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\n",
+   "dt": 9.0
+  }
+ },
+ {
+  "x": 0.3,
+  "bec": {
+   "T": 0.5534741122748245,
+   "mu": 0.5445160961151128,
+   "N_left": 2.6160177834845295,
+   "N_right": 1.2940732338995935,
+   "mu_min": 0.6805045643744485,
+   "N_min": 1.0000129180041426,
+   "kind": "dip-minimum",
+   "dt": 124.3,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\")",
+   "tb": "     ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\n",
+   "dt": 8.2
+  }
+ },
+ {
+  "x": 0.35,
+  "bec": {
+   "T": 0.5385925235613966,
+   "mu": 0.593397299051285,
+   "N_left": 2.371838717139735,
+   "N_right": 1.2413915965411855,
+   "mu_min": 0.7081661099526378,
+   "N_min": 1.0000055769313292,
+   "kind": "dip-minimum",
+   "dt": 99.6,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\")",
+   "tb": "     ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.6: RuntimeError('no right N=1 crossing')\n",
+   "dt": 7.2
+  }
+ },
+ {
+  "x": 0.4,
+  "bec": {
+   "T": 0.4205022675743233,
+   "mu": 0.36459344863891596,
+   "N_left": 2.151781067312124,
+   "N_right": 0.9998833302348193,
+   "kind": "right-limit",
+   "dt": 6.7,
+   "ok": true,
+   "retry_tol": 0.0001
+  },
+  "max": {
+   "T": 0.3704792517915801,
+   "mu": 0.24979398518800777,
+   "N_left": 2.2197222742732023,
+   "N_right": 0.9691432603574108,
+   "mu_left": -0.07926278648922092,
+   "mu_right": 0.958049397113696,
+   "area": 0.00012218145605083497,
+   "dt": 133.4,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.45,
+  "bec": {
+   "T": 0.43202594983324083,
+   "mu": 0.4618189334869389,
+   "N_left": 1.9383853106765565,
+   "N_right": 1.0001269762026737,
+   "kind": "right-limit",
+   "dt": 117.1,
+   "ok": true
+  },
+  "max": {
+   "T": 0.38576299791844887,
+   "mu": 0.3420810624957087,
+   "N_left": 1.9463918469393997,
+   "N_right": 0.920247557882155,
+   "mu_left": -0.029151701579324462,
+   "mu_right": 0.9514331956827131,
+   "area": 6.058457627981795e-05,
+   "dt": 127.3,
+   "ok": true
+  }
+ },
+ {
+  "x": 1.1,
+  "bec": {
+   "T": 0.33533085289859493,
+   "mu": 0.9273929485629668,
+   "N_left": 1.1602334817052458,
+   "N_right": 1.0007674532008781,
+   "kind": "right-limit",
+   "dt": 150.3,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.28: RuntimeError('no valid left >1 endpoint')\")",
+   "tb": "~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.28: RuntimeError('no valid left >1 endpoint')\n",
+   "dt": 4.3
+  }
+ }
+]

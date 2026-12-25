@@ -1,0 +1,7 @@
+mode bcs
+nx 100
+ny 100
+xmin -1.5
+xmax 2.0
+tmin 0.0001
+tmax 0.225

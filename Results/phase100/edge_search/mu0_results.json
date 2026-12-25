@@ -1,0 +1,295 @@
+[
+ {
+  "x": -0.25,
+  "mu0": {
+   "T": 1.1116753528609686,
+   "mu": 2.6094913482698636e-06,
+   "N_left": 6.404532458666132,
+   "N_right": 1.547663280856716,
+   "dt": 27.8,
+   "ok": true
+  }
+ },
+ {
+  "x": -0.15,
+  "mu0": {
+   "T": 0.9097568351527834,
+   "mu": -7.851123809825637e-06,
+   "N_left": 5.241207919740653,
+   "N_right": 1.2622756488790614,
+   "dt": 39.9,
+   "ok": true
+  }
+ },
+ {
+  "x": -0.1,
+  "mu0": {
+   "T": 0.8230226171179905,
+   "mu": -2.2649765014163316e-06,
+   "N_left": 4.741794079499961,
+   "N_right": 1.1401901278306859,
+   "dt": 40.7,
+   "ok": true
+  }
+ },
+ {
+  "x": -0.05,
+  "mu0": {
+   "T": 0.7445232544630042,
+   "mu": -2.8014183044155657e-06,
+   "N_left": 4.2902219265531425,
+   "N_right": 1.023150502491462,
+   "dt": 42.2,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.0,
+  "mu0": {
+   "T": 0.6736300677611683,
+   "mu": -9.098052978535324e-06,
+   "N_left": 3.880740035512029,
+   "N_right": 0.9374678919873302,
+   "dt": 33.4,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.05,
+  "mu0": {
+   "T": 0.6094077271689169,
+   "mu": -9.313821792091557e-06,
+   "N_left": 3.5111831622767804,
+   "N_right": 0.8401520389064434,
+   "dt": 52.4,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.1,
+  "mu0": {
+   "T": 0.5513761662363502,
+   "mu": -4.473924636909634e-06,
+   "N_left": 3.1765510289568186,
+   "N_right": 0.7668395140021557,
+   "dt": 49.5,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.15,
+  "mu0": {
+   "T": 0.498842019447198,
+   "mu": -2.5868415831025474e-06,
+   "N_left": 2.874034033584742,
+   "N_right": 0.6912713962126507,
+   "dt": 53.8,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.2,
+  "mu0": {
+   "T": 0.45132920775853835,
+   "mu": 9.632110594917356e-07,
+   "N_left": 2.600328674391996,
+   "N_right": 0.6265246272152856,
+   "dt": 41.2,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.25,
+  "mu0": {
+   "T": 0.4083409530220944,
+   "mu": -9.155273437497765e-06,
+   "N_left": 2.3523638153440407,
+   "N_right": 0.5668357720064441,
+   "dt": 23.7,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.3,
+  "mu0": {
+   "T": 0.3694344781645056,
+   "mu": -2.38656997683275e-06,
+   "N_left": 2.128608497399758,
+   "N_right": 0.5092687126265104,
+   "dt": 50.8,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.35,
+  "mu0": {
+   "T": 0.33425269350583575,
+   "mu": 4.875659941306052e-07,
+   "N_left": 1.9259610091389339,
+   "N_right": 0.46071372765295265,
+   "dt": 67.9,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.4,
+  "mu0": {
+   "T": 0.3024222210143983,
+   "mu": -1.3060569763209706e-05,
+   "N_left": 1.7421821971435336,
+   "N_right": 0.41692063722150474,
+   "dt": 46.8,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.45,
+  "mu0": {
+   "T": 0.2736360059475731,
+   "mu": -6.570816040053919e-06,
+   "N_left": 1.5763397696205605,
+   "N_right": 0.3788169893001891,
+   "dt": 32.0,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.5,
+  "mu0": {
+   "T": 0.24756875843067114,
+   "mu": 2.2811889648438098e-05,
+   "N_left": 1.426769813337965,
+   "N_right": 0.34027509588668436,
+   "dt": 31.8,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.55,
+  "mu0": {
+   "T": 0.2239983113114624,
+   "mu": 3.8051605224422767e-06,
+   "N_left": 1.2907674144553443,
+   "N_right": 0.30805460438145693,
+   "dt": 37.4,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.6,
+  "mu0": {
+   "T": 0.20265129313257496,
+   "mu": -8.54492187497573e-06,
+   "N_left": 1.1676935294500248,
+   "N_right": 0.2766333273200989,
+   "dt": 51.3,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.65,
+  "mu0": {
+   "T": 0.18338417064642648,
+   "mu": -1.3427734375022475e-05,
+   "N_left": 1.0561751310678003,
+   "N_right": 0.253355662355389,
+   "dt": 35.6,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.7,
+  "mu0": {
+   "T": 0.1659089790300215,
+   "mu": -1.7805099487297242e-05,
+   "N_left": 0.9556011279350398,
+   "N_right": 0.2272262375646417,
+   "dt": 29.2,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.8,
+  "mu0": {
+   "T": 0.13583513597332397,
+   "mu": 6.1798095702928586e-06,
+   "N_left": 0.7827647686300288,
+   "N_right": 0.18658159415322356,
+   "dt": 35.3,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.9,
+  "mu0": {
+   "T": 0.11121408872505527,
+   "mu": -1.1743307113693996e-05,
+   "N_left": 0.6403055919195114,
+   "N_right": 0.15438316796743531,
+   "dt": 31.9,
+   "ok": true
+  }
+ },
+ {
+  "x": 1.0,
+  "mu0": {
+   "T": 0.0910494694124867,
+   "mu": -6.830692291292781e-06,
+   "N_left": 0.5242475658517582,
+   "N_right": 0.1259304580053568,
+   "dt": 31.9,
+   "ok": true
+  }
+ },
+ {
+  "x": 1.2,
+  "mu0": {
+   "T": 0.061022517445937154,
+   "mu": -3.4213066103320096e-07,
+   "N_left": 0.351460272822612,
+   "N_right": 0.08356494279775094,
+   "dt": 95.6,
+   "ok": true
+  }
+ },
+ {
+  "x": 1.5,
+  "mu0": {
+   "T": 0.03348182007943443,
+   "mu": -1.3638734817516619e-05,
+   "N_left": 0.19252584787537563,
+   "N_right": 0.045525178394565144,
+   "dt": 81.1,
+   "ok": true
+  }
+ },
+ {
+  "x": 2.0,
+  "mu0": {
+   "T": 0.012317174773266389,
+   "mu": -6.474256515512975e-06,
+   "N_left": 0.0706717783776295,
+   "N_right": 0.0167189738068033,
+   "dt": 33.1,
+   "ok": true
+  }
+ },
+ {
+  "x": 2.5,
+  "mu0": {
+   "ok": false,
+   "error": "RuntimeError('refine_bec2: no stable True above guess=0.002655094861984254')",
+   "tb": "[k] = solve()\n             ~~~~~^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 135, in solve\n    T1 = T1 + step; f1 = f(T1)\n                         ~^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 131, in f\n    r = edge(eb, T, cache[\"g\"]); cache[\"g\"] = r[\"mu\"]; return r[\"mu\"]\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 35, in edge\n    return L.refine_bec2(eb, T, g)\n           ~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/edge_lib.py\", line 628, in refine_bec2\n    raise RuntimeError(f'refine_bec2: no stable True above guess={guess}')\nRuntimeError: refine_bec2: no stable True above guess=0.002655094861984254\n",
+   "dt": 2.4
+  }
+ },
+ {
+  "x": 3.0,
+  "mu0": {
+   "ok": false,
+   "error": "RuntimeError('refine_bec2: no stable True above guess=0.010331094264984134')",
+   "tb": "[k] = solve()\n             ~~~~~^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 135, in solve\n    T1 = T1 + step; f1 = f(T1)\n                         ~^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 131, in f\n    r = edge(eb, T, cache[\"g\"]); cache[\"g\"] = r[\"mu\"]; return r[\"mu\"]\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 35, in edge\n    return L.refine_bec2(eb, T, g)\n           ~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/edge_lib.py\", line 628, in refine_bec2\n    raise RuntimeError(f'refine_bec2: no stable True above guess={guess}')\nRuntimeError: refine_bec2: no stable True above guess=0.010331094264984134\n",
+   "dt": 2.9
+  }
+ }
+]

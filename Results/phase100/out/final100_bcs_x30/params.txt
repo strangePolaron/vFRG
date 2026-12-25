@@ -1,0 +1,9 @@
+mode bcs (rightmost-root rule)
+nx 100
+ny 100
+xmin -1.5
+xmax 3.0
+tmin 0.0001
+tmax 0.225
+Tc source /Users/chenx825/Documents/vFRG/Results/phase100/out/figs_q2/Tc_localmin_x35.npz
+X_TC_END 2.8434343434

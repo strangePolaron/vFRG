@@ -1,0 +1,422 @@
+[
+ {
+  "x": -0.2,
+  "bec": {
+   "T": 0.8073252571656493,
+   "mu": -0.4467523605982464,
+   "N_left": 3.7471411343984653,
+   "N_right": 0.9987634242586753,
+   "kind": "right-limit",
+   "dt": 22.4,
+   "ok": true
+  },
+  "max": {
+   "T": 0.6835350101627186,
+   "mu": -0.6983017591993015,
+   "N_left": 3.0836567013132807,
+   "N_right": 0.8002636916591667,
+   "mu_left": -1.302069791912008,
+   "mu_right": 0.7365068301895475,
+   "area": -9.112209808703753e-06,
+   "dt": 40.5,
+   "ok": true
+  }
+ },
+ {
+  "x": -0.15,
+  "bec": {
+   "T": 0.7902788778504239,
+   "mu": -0.2752308149655661,
+   "N_left": 3.8001715838429724,
+   "N_right": 1.0136942333527657,
+   "kind": "right-limit",
+   "dt": 31.5,
+   "ok": true
+  },
+  "max": {
+   "T": 0.6537393753832357,
+   "mu": -0.5616431815942129,
+   "N_left": 2.9612054098420257,
+   "N_right": 0.7775001245701244,
+   "mu_left": -1.1257891005842555,
+   "mu_right": 0.7544794461809499,
+   "area": -1.6961452459773874e-05,
+   "dt": 48.9,
+   "ok": true
+  }
+ },
+ {
+  "x": -0.05,
+  "bec": {
+   "T": 0.7292884738471386,
+   "mu": -0.03665633565187452,
+   "N_left": 3.9584781612085838,
+   "N_right": 1.0017114250171992,
+   "kind": "right-limit",
+   "dt": 31.7,
+   "ok": true
+  },
+  "max": {
+   "T": 0.5963847660472006,
+   "mu": -0.3338811323642732,
+   "N_left": 2.7657770142230125,
+   "N_right": 0.7379718498563986,
+   "mu_left": -0.8249334735853895,
+   "mu_right": 0.7847156911972416,
+   "area": -4.802196942044201e-06,
+   "dt": 47.6,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.05,
+  "bec": {
+   "T": 0.6363805794997456,
+   "mu": 0.2939167296314239,
+   "N_left": 4.8621880196280145,
+   "N_right": 2.1275772050261685,
+   "mu_min": 0.4201543101686112,
+   "N_min": 1.0000441825320858,
+   "kind": "dip-minimum",
+   "dt": 129.6,
+   "ok": true
+  },
+  "max": {
+   "T": 0.5411311471544449,
+   "mu": -0.15838552361488345,
+   "N_left": 2.638916630465197,
+   "N_right": 0.6911663539182605,
+   "mu_left": -0.5832618633495659,
+   "mu_right": 0.8075754607215764,
+   "area": 2.970098814947253e-05,
+   "dt": 46.8,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.1,
+  "bec": {
+   "ok": false,
+   "error": "ValueError('f(a) and f(b) must have different signs')",
+   "tb": "Traceback (most recent call last):\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 149, in worker\n    out[k] = bec_dip_root(eb, Tlo, Thi, g)\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 77, in bec_dip_root\n    Tr = brentq(f, Tlo, Thi, xtol=1e-5, rtol=1e-6, maxiter=40)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\nValueError: f(a) and f(b) must have different signs\n",
+   "dt": 7.8
+  },
+  "max": {
+   "T": 0.5136601780451864,
+   "mu": -0.08884381787300111,
+   "N_left": 2.605479372172919,
+   "N_right": 0.6797238037804838,
+   "mu_left": -0.4816738969130625,
+   "mu_right": 0.8196806370986085,
+   "area": -0.0001473539047312511,
+   "dt": 49.7,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.15,
+  "bec": {
+   "T": 0.5814263607511331,
+   "mu": 0.3514384791564942,
+   "N_left": 3.732244155607471,
+   "N_right": 1.6078828187256655,
+   "mu_min": 0.6223668127673023,
+   "N_min": 0.9999934855361262,
+   "kind": "dip-minimum",
+   "dt": 109.2,
+   "ok": true
+  },
+  "max": {
+   "T": 0.4863096923633254,
+   "mu": -0.030004066495895453,
+   "N_left": 2.6169789510662835,
+   "N_right": 0.6638663023759391,
+   "mu_left": -0.39156465407658103,
+   "mu_right": 0.8678218062113088,
+   "area": -0.0005080236276303329,
+   "dt": 49.7,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.2,
+  "bec": {
+   "T": 0.5780209053178654,
+   "mu": 0.42715017400741595,
+   "N_left": 3.2703480281981148,
+   "N_right": 1.4491932136069332,
+   "mu_min": 0.6311872437332924,
+   "N_min": 1.000010569426639,
+   "kind": "dip-minimum",
+   "dt": 142.1,
+   "ok": true
+  },
+  "max": {
+   "T": 0.45304841732052226,
+   "mu": 0.021353088543415083,
+   "N_left": 2.5739048657651824,
+   "N_right": 0.6354861951665036,
+   "mu_left": -0.31425380888146914,
+   "mu_right": 0.9032470053173054,
+   "area": 0.00047644283890135863,
+   "dt": 110.3,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.3,
+  "bec": {
+   "T": 0.5534741024037362,
+   "mu": 0.5445158635520937,
+   "N_left": 2.6160155436154207,
+   "N_right": 1.294107473893786,
+   "mu_min": 0.680621418571085,
+   "N_min": 1.000012938973795,
+   "kind": "dip-minimum",
+   "dt": 146.9,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "ValueError('f(a) and f(b) must have different signs')",
+   "tb": "Traceback (most recent call last):\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 154, in worker\n    out[k] = solve_max(eb, Tlo, Thi, g)\n             ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\nValueError: f(a) and f(b) must have different signs\n",
+   "dt": 6.0
+  }
+ },
+ {
+  "x": 0.35,
+  "bec": {
+   "T": 0.538589378212176,
+   "mu": 0.5933689716148378,
+   "N_left": 2.371691185877254,
+   "N_right": 1.2458185306795404,
+   "mu_min": 0.7082509893992931,
+   "N_min": 1.000011017031427,
+   "kind": "dip-minimum",
+   "dt": 128.0,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "ValueError('f(a) and f(b) must have different signs')",
+   "tb": "Traceback (most recent call last):\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 154, in worker\n    out[k] = solve_max(eb, Tlo, Thi, g)\n             ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\nValueError: f(a) and f(b) must have different signs\n",
+   "dt": 5.8
+  }
+ },
+ {
+  "x": 0.4,
+  "bec": {
+   "ok": false,
+   "error": "ValueError('f(a) and f(b) must have different signs')",
+   "tb": "Traceback (most recent call last):\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 151, in worker\n    out[k] = bec_right_root(eb, Tlo, Thi, g)\n             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 47, in bec_right_root\n    Tr = brentq(f, Tlo, Thi, xtol=1e-5, rtol=1e-6, maxiter=40)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\nValueError: f(a) and f(b) must have different signs\n",
+   "dt": 1.8
+  },
+  "max": {
+   "ok": false,
+   "error": "ValueError('f(a) and f(b) must have different signs')",
+   "tb": "Traceback (most recent call last):\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 154, in worker\n    out[k] = solve_max(eb, Tlo, Thi, g)\n             ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\nValueError: f(a) and f(b) must have different signs\n",
+   "dt": 6.4
+  }
+ },
+ {
+  "x": 0.45,
+  "bec": {
+   "T": 0.4308073211309674,
+   "mu": 0.4585354028320313,
+   "N_left": 1.9380201985514909,
+   "N_right": 1.0000013683143418,
+   "kind": "right-limit",
+   "dt": 28.7,
+   "ok": true,
+   "rescue_eps": 0.002
+  },
+  "max": {
+   "ok": false,
+   "error": "ValueError('f(a) and f(b) must have different signs')",
+   "tb": "Traceback (most recent call last):\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 154, in worker\n    out[k] = solve_max(eb, Tlo, Thi, g)\n             ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\nValueError: f(a) and f(b) must have different signs\n",
+   "dt": 6.0
+  }
+ },
+ {
+  "x": 0.55,
+  "bec": {
+   "T": 0.43775268115172505,
+   "mu": 0.6165239933013913,
+   "N_left": 1.6703785280931753,
+   "N_right": 0.9992837509349708,
+   "kind": "right-limit",
+   "dt": 189.3,
+   "ok": true
+  },
+  "max": {
+   "T": 0.40412608004666045,
+   "mu": 0.5185506942749027,
+   "N_left": 1.6236431879480484,
+   "N_right": 0.9263560591070537,
+   "mu_left": 0.26367890449990616,
+   "mu_right": 0.9410133843045667,
+   "area": -1.434138983589378e-05,
+   "dt": 260.0,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.6,
+  "bec": {
+   "T": 0.4332457037815264,
+   "mu": 0.6699155239105221,
+   "N_left": 1.5778863985213822,
+   "N_right": 0.999245374796517,
+   "kind": "right-limit",
+   "dt": 176.8,
+   "ok": true
+  },
+  "max": {
+   "T": 0.40359856780856157,
+   "mu": 0.5802083877563475,
+   "N_left": 1.5235782231435884,
+   "N_right": 0.9219491805759292,
+   "mu_left": 0.37142091522737064,
+   "mu_right": 0.9406690698910856,
+   "area": 1.4211174628152301e-05,
+   "dt": 261.9,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.65,
+  "bec": {
+   "T": 0.4272117164133996,
+   "mu": 0.7164543347358707,
+   "N_left": 1.503128384960702,
+   "N_right": 0.999744211122766,
+   "kind": "right-limit",
+   "dt": 223.9,
+   "ok": true
+  },
+  "max": {
+   "T": 0.4001299649115997,
+   "mu": 0.6312573318481445,
+   "N_left": 1.4440341179230227,
+   "N_right": 0.9253379390481634,
+   "mu_left": 0.45486451671775363,
+   "mu_right": 0.9419707846941501,
+   "area": -1.6948369675126584e-06,
+   "dt": 255.4,
+   "ok": true
+  }
+ },
+ {
+  "x": 0.8,
+  "bec": {
+   "T": 0.40131192567821883,
+   "mu": 0.8193222538948053,
+   "N_left": 1.3408727812638508,
+   "N_right": 1.0005119136288563,
+   "kind": "right-limit",
+   "dt": 200.6,
+   "ok": true
+  },
+  "max": {
+   "T": 0.3803878913840609,
+   "mu": 0.7448638431549071,
+   "N_left": 1.2793024096628651,
+   "N_right": 0.9324216136933581,
+   "mu_left": 0.6271235086614486,
+   "mu_right": 0.9507067832722266,
+   "area": -1.5522769646565682e-05,
+   "dt": 338.7,
+   "ok": true
+  }
+ },
+ {
+  "x": 1.1,
+  "bec": {
+   "T": 0.33526138603631694,
+   "mu": 0.9271026018905819,
+   "N_left": 1.160013116772255,
+   "N_right": 0.9995623305580544,
+   "kind": "right-limit",
+   "dt": 168.4,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.33744983999999995: RuntimeError('no right N=1 crossing')\")",
+   "tb": "^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.33744983999999995: RuntimeError('no right N=1 crossing')\n",
+   "dt": 8.4
+  }
+ },
+ {
+  "x": 1.35,
+  "bec": {
+   "T": 0.27969878467926235,
+   "mu": 0.9670115912097477,
+   "N_left": 1.083577861669722,
+   "N_right": 1.0002742895611476,
+   "kind": "right-limit",
+   "dt": 149.9,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.26398224: RuntimeError('no valid left >1 endpoint')\")",
+   "tb": "~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.26398224: RuntimeError('no valid left >1 endpoint')\n",
+   "dt": 5.1
+  }
+ },
+ {
+  "x": 1.75,
+  "bec": {
+   "T": 0.2018535675184745,
+   "mu": 0.991451261465568,
+   "N_left": 1.0280247568148613,
+   "N_right": 1.000131662348817,
+   "kind": "right-limit",
+   "dt": 109.4,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.19527935999999999: RuntimeError('no valid left >1 endpoint')\")",
+   "tb": "^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.19527935999999999: RuntimeError('no valid left >1 endpoint')\n",
+   "dt": 5.0
+  }
+ },
+ {
+  "x": 2.25,
+  "bec": {
+   "T": 0.12882329021967096,
+   "mu": 0.998523174376936,
+   "N_left": 1.0067124790033328,
+   "N_right": 0.9999969147840668,
+   "kind": "right-limit",
+   "dt": 104.5,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.12630191999999998: RuntimeError('no valid left >1 endpoint')\")",
+   "tb": "^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.12630191999999998: RuntimeError('no valid left >1 endpoint')\n",
+   "dt": 5.3
+  }
+ },
+ {
+  "x": 2.75,
+  "bec": {
+   "T": 0.08001494905342078,
+   "mu": 0.9997172806100656,
+   "N_left": 1.0015283247674913,
+   "N_right": 1.0000004171572106,
+   "kind": "right-limit",
+   "dt": 103.2,
+   "ok": true
+  },
+  "max": {
+   "ok": false,
+   "error": "RuntimeError(\"area eval failed at T=0.0789048: RuntimeError('no valid left >1 endpoint')\")",
+   "tb": "~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 95, in solve_max\n    Tr = brentq(F2, Tlo, Thi, xtol=5e-4, rtol=1e-5, maxiter=30)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 846, in brentq\n    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)\n  File \"/Users/chenx825/Documents/vFRG/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py\", line 94, in f_raise\n    fx = f(x, *args)\n  File \"/Users/chenx825/Documents/vFRG/Results/phase100/edge_search/scan_curves.py\", line 93, in F2\n    raise RuntimeError(f\"area eval failed at T={T}: {r.get('error')}\")\nRuntimeError: area eval failed at T=0.0789048: RuntimeError('no valid left >1 endpoint')\n",
+   "dt": 5.7
+  }
+ }
+]

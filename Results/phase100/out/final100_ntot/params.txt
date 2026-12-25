@@ -1,0 +1,1 @@
+eb 1.0 nmu 100 nt 100 mumin -1.0 mumax 2.0 tmin 5e-05 tmax 0.0375

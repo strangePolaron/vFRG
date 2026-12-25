@@ -1,0 +1,80 @@
+[
+ {
+  "x": -0.25,
+  "T_maxwell": 0.714547,
+  "note": "bracket [0.714156,0.714554]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": -0.1,
+  "T_maxwell": 0.624616,
+  "note": "bracket [0.624557,0.624810]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 0.0,
+  "T_maxwell": 0.568546,
+  "note": "bracket [0.568542,0.568794]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 0.25,
+  "T_maxwell": 0.41448,
+  "note": "bracket [0.414459,0.414757]; jump boundary at T=0.423295, x=0.25",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 0.5,
+  "T_maxwell": 0.399777,
+  "note": "bracket [0.399526,0.399778]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 0.7,
+  "T_maxwell": 0.394744,
+  "note": "bracket [0.394522,0.394774]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 0.9,
+  "T_maxwell": 0.363189,
+  "note": "bracket [0.362994,0.363246]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 1.0,
+  "T_maxwell": 0.344371,
+  "note": "bracket [0.344177,0.344429]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 1.2,
+  "T_maxwell": 0.304571,
+  "note": "bracket [0.304547,0.304798]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 1.5,
+  "T_maxwell": 0.245392,
+  "note": "bracket [0.245274,0.245525]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 2.0,
+  "T_maxwell": 0.16144,
+  "note": "bracket [0.161311,0.161462], A=[-2.07e-5,+3.49e-6]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 2.5,
+  "T_maxwell": 0.101689,
+  "note": "bracket [0.101646,0.101749], A=[-2.64e-6,+3.71e-6]",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ },
+ {
+  "x": 3.0,
+  "T_maxwell": 0.062696,
+  "note": "bracket [0.062683,0.062708] (Nleft=1 to Nright=1); width 2.5e-5",
+  "definition": "A=int_{mu_L}^{mu_bec^-}(N-1)dmu + int_{mu_bec^+}^{mu_R}(N-1)dmu = 0; mu_L/mu_R are N=1 crossings on thermal/BEC branches"
+ }
+]
